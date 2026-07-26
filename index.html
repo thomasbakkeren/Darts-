@@ -352,7 +352,7 @@
  .overlay.sheet{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);align-items:flex-end;padding:0;}
  .overlay.sheet.show{animation:sheetFade .25s ease;}
  @keyframes sheetFade{from{opacity:0}to{opacity:1}}
- .sheet-card{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;text-align:center;animation:sheetUp .38s cubic-bezier(0.32,0.72,0,1);}
+ .sheet-card{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;text-align:center;animation:sheetUp .38s cubic-bezier(0.32,0.72,0,1);max-height:85vh;overflow-y:auto;}
  @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 
  /* Who starts */
@@ -360,6 +360,12 @@
  .st-title{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:22px;letter-spacing:0.2px;color:var(--text);margin-bottom:4px;}
  .st-sub{font-size:13px;color:var(--muted);letter-spacing:0.2px;margin-bottom:22px;}
  .st-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;}
+ .variant-row{display:flex;gap:8px;align-items:center;}
+ .variant-row .pc-btn{flex:1;}
+ .info-btn{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:none;background:#F2F2F7;color:var(--muted);font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:15px;font-style:italic;display:flex;align-items:center;justify-content:center;touch-action:manipulation;}
+ .info-btn.open{background:var(--green);color:#fff;}
+ .variant-info{display:none;font-size:12.5px;color:var(--muted);text-align:left;line-height:1.4;padding:2px 6px 6px;}
+ .variant-info.show{display:block;}
  .st-btn{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:19px;letter-spacing:0.2px;padding:16px;border-radius:14px;border:none;background:#F2F2F7;color:var(--text);cursor:pointer;transition:transform .12s,opacity .12s;}
  .st-btn:active{transform:scale(.97);opacity:.75;}
  .st-btn.t{background:var(--green);color:#fff;}
@@ -727,13 +733,47 @@
  <div class="st-title">Welke variant?</div>
  <div class="st-sub">Kies je spelvorm</div>
  <div class="st-btns">
-   <button class="pc-btn t" onclick="chooseVariant(501)">501</button>
-   <button class="pc-btn r" onclick="chooseVariant(301)">301</button>
-   <button class="pc-btn r" onclick="chooseVariant('clock')">Van 20 naar 1</button>
-   <button class="pc-btn r" onclick="chooseVariant('dartzee')">Dartzee</button>
-   <button class="pc-btn r" onclick="chooseVariant('finish')">Uitgooien</button>
-   <button class="pc-btn r" onclick="chooseVariant('bob27')">Bob's 27</button>
-   <button class="pc-btn r" onclick="chooseVariant('ttt')">Tic-Tac-Toe</button>
+   <div class="variant-row">
+     <button class="pc-btn t" onclick="chooseVariant(501)">501</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-501',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-501">Tel af vanaf 501 naar precies 0. De laatste pijl moet een dubbel zijn.</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant(301)">301</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-301',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-301">Zelfde als 501, maar dan vanaf 301 — een sneller potje.</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant('clock')">Van 20 naar 1</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-clock',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-clock">Gooi ronde voor ronde op 20 t/m 1, dan de bull. Meeste punten na de bull-ronde wint.</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant('dartzee')">Dartzee</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-dartzee',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-dartzee">Raak als eerste alle 62 vlakjes (single/dubbel/trippel van elk nummer, plus bull en bullseye).</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant('finish')">Uitgooien</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-finish',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-finish">20 rondes hetzelfde checkout-getal (onder de 60) proberen uit te gooien. Meeste gelukt wint.</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant('bob27')">Bob's 27</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-bob27',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-bob27">Start op 27 punten. Mik op dubbel 1 t/m 20: raak = punten erbij, mis = punten eraf.</div>
+
+   <div class="variant-row">
+     <button class="pc-btn r" onclick="chooseVariant('ttt')">Tic-Tac-Toe</button>
+     <button class="info-btn" onclick="toggleVariantInfo('vi-ttt',this)">i</button>
+   </div>
+   <div class="variant-info" id="vi-ttt">Claim vakjes in een 3x3-bord door de trippel van dat getal te raken. Eerst 3 op een rij wint.</div>
  </div>
 </div></div>
 
@@ -888,6 +928,13 @@ function choosePlayerCount(n) {
 
 function openVariantOverlay() {
  document.getElementById('gameVariantOverlay').classList.add('show');
+}
+
+function toggleVariantInfo(id, btn) {
+ const el = document.getElementById(id);
+ const willShow = !el.classList.contains('show');
+ el.classList.toggle('show', willShow);
+ btn.classList.toggle('open', willShow);
 }
 
 function chooseVariant(v) {
