@@ -9,47 +9,49 @@
 <style>* { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
  /* SETTINGS */
  .settings-overlay {
-   position: fixed; inset: 0; background: #fff;
+   position: fixed; inset: 0; background: #F2F2F7;
    z-index: 200; display: none; flex-direction: column;
  }
  .settings-overlay.show { display: flex; }
  .settings-header {
    display: flex; align-items: center; justify-content: space-between;
-   padding: 16px; border-bottom: 1px solid #ddd;
+   padding: 16px 20px; background: #fff; border-bottom: 1px solid #E5E5EA;
  }
  .settings-title {
-   font-family: 'Bebas Neue', sans-serif; font-size: 22px;
-   letter-spacing: 2px; color: #1a1a1a;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700; font-size: 20px;
+   letter-spacing: 0.2px; color: #1C1C1E;
  }
  .settings-close {
-   font-size: 20px; background: none; border: none;
-   color: #888; cursor: pointer; padding: 4px 8px;
+   font-size: 17px; background: #F2F2F7; border-radius: 50%; width:30px; height:30px;
+   color: #8E8E93; cursor: pointer; display:flex; align-items:center; justify-content:center;
    touch-action: manipulation;
  }
- .settings-body { padding: 24px 16px; display: flex; flex-direction: column; gap: 20px; }
+ .settings-body { padding: 20px 16px 32px; display: flex; flex-direction: column; gap: 18px; }
  .settings-field label {
-   display: block; font-family: 'DM Mono', monospace;
-   font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-   color: #888; margin-bottom: 6px;
+   display: block; font-family: -apple-system,BlinkMacSystemFont,sans-serif;
+   font-size: 12px; letter-spacing: 0.2px;
+   color: #8E8E93; margin-bottom: 6px;
  }
  .settings-field input {
-   width: 100%; padding: 12px 14px; border-radius: 8px;
-   border: 1px solid #ddd; font-family: 'Bebas Neue', sans-serif;
-   font-size: 22px; letter-spacing: 1px; color: #1a1a1a;
-   background: #fafafa; outline: none; touch-action: manipulation;
+   width: 100%; padding: 13px 14px; border-radius: 14px;
+   border: none; font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 600;
+   font-size: 20px; letter-spacing: 0.2px; color: #1C1C1E;
+   background: #fff; outline: none; touch-action: manipulation;
+   box-shadow: 0 0 0 1px #E5E5EA inset;
  }
- .settings-field input:focus { border-color: #00875a; }
+ .settings-field input:focus { box-shadow: 0 0 0 2px #34C759 inset; }
  .settings-save {
-   font-family: 'Bebas Neue', sans-serif; font-size: 20px;
-   letter-spacing: 2px; padding: 16px; border-radius: 8px;
-   border: none; background: #00875a; color: #fff;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 600; font-size: 18px;
+   letter-spacing: 0.2px; padding: 15px; border-radius: 14px;
+   border: none; background: #34C759; color: #fff;
    cursor: pointer; touch-action: manipulation; margin-top: 8px;
+   transition: transform .12s, opacity .12s;
  }
+ .settings-save:active { transform: scale(.98); opacity: .85; }
 
 </style>
 <meta name="apple-mobile-web-app-title" content="Darts">
 <title>🎯 Darts</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
  /* RESET — prevents host page styles leaking in */
  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,75 +60,123 @@
  input, textarea { font-family: inherit; }
 
  :root {
-   --green:#00875a; --red:#d32f2f; --gold:#f9a825;
-   --bg:#f5f5f0; --card:#ffffff; --border:#ddd;
-   --text:#1a1a1a; --muted:#888;
+   --green:#34C759; --red:#FF3B30; --gold:#FF9F0A; --purple:#AF52DE;
+   --bg:#F2F2F7; --card:#FFFFFF; --border:#E5E5EA;
+   --text:#1C1C1E; --muted:#8E8E93;
  }
  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
- body{font-family:'DM Mono',monospace;background:var(--bg);color:var(--text);min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;}
+ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);min-height:100svh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 
- header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 6px;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:10;background:var(--bg);}
- .hdr-title{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--muted);}
+ header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;position:sticky;top:0;z-index:10;background:var(--bg);}
+ .hdr-title{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:16px;letter-spacing:0.2px;color:var(--text);}
  .hdr-right{display:flex;gap:8px;}
- .hdr-btn{font-family:'DM Mono',monospace;font-size:11px;padding:6px 12px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;letter-spacing:1px;text-transform:uppercase;}
- .hdr-btn:active{background:#f0f0f0;}
+ .hdr-btn{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:11px;padding:6px 12px;border-radius:10px;border:none;background:#fff;color:var(--muted);cursor:pointer;letter-spacing:0.2px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+ .hdr-btn:active{background:#F2F2F7;}
 
- .status-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:4px 16px;background:#eeeeea;border-bottom:1px solid var(--border);font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
- .s-set{font-family:'Bebas Neue',sans-serif;font-size:15px;color:var(--gold);letter-spacing:2px;}
- .s-sep{color:#2a2a2a;}
+ .status-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 16px 10px;background:var(--bg);font-size:11px;color:var(--muted);letter-spacing:0.2px;}
+ .s-set{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:14px;color:var(--gold);letter-spacing:0.2px;}
+ .s-sep{color:#C7C7CC;}
 
- .scoreboard{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
- .pc{padding:10px 12px 8px;border-right:1px solid var(--border);transition:all .3s;position:relative;background:#ffffff;}
- .pc:last-child{border-right:none;}
- .pc.active-turn{background:#ffffff;box-shadow:inset 0 0 0 3px #00875a;}
- .pc.bust-state{background:#fde8e8;animation:bflash .4s ease;}
- @keyframes bflash{0%{background:#fbbaba}100%{background:#fde8e8}}
+ .scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px 10px;background:var(--bg);}
+ .pc{padding:14px 14px 12px;border-radius:20px;transition:all .3s;position:relative;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.06);}
+ .pc.active-turn{background:#ffffff;box-shadow:0 0 0 2px #34C759,0 8px 22px rgba(52,199,89,.22);}
+ .pc.bust-state{background:#FFF1F0;animation:bflash .4s ease;}
+ @keyframes bflash{0%{background:#FFD9D6}100%{background:#FFF1F0}}
 
  .name-row{display:flex;align-items:center;gap:7px;margin-bottom:3px;}
  .tdot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 1.2s infinite;display:none;}
  .pc.active-turn .tdot{display:block;}
  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
- .pname{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:#aaa !important;}
- .pc.active-turn .pname{color:#00875a !important;}
+ .pname{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:15px;letter-spacing:0.2px;color:#AEAEB2 !important;}
+ .pc.active-turn .pname{color:#34C759 !important;}
 
- .sbig{font-family:'Bebas Neue',sans-serif;font-size:54px;line-height:1;letter-spacing:-2px;transition:color .2s;color:#1a1a1a !important;}
- .pc.active-turn .sbig{color:#00875a !important;}
+ .sbig{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:52px;line-height:1;letter-spacing:-1px;transition:color .2s;color:var(--text) !important;font-variant-numeric:tabular-nums;}
+ .pc.active-turn .sbig{color:#34C759 !important;}
  .sbig.danger{color:var(--red);}
  .sbig.won{color:var(--green);animation:pop .4s ease;}
  @keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
 
- .last-t{font-size:10px;color:var(--muted);margin-top:1px;height:12px;letter-spacing:.5px;}
- .bust-lbl{font-family:'Bebas Neue',sans-serif;font-size:12px;color:var(--red);letter-spacing:2px;height:15px;opacity:0;transition:opacity .2s;}
+ .last-t{font-size:11px;color:var(--muted);margin-top:2px;height:13px;letter-spacing:.1px;}
+ .bust-lbl{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:12px;color:var(--red);letter-spacing:0.2px;height:15px;opacity:0;transition:opacity .2s;}
  .pc.bust-state .bust-lbl{opacity:1;}
 
- .pip-row{display:flex;gap:4px;margin-top:4px;align-items:center;}
- .pip-lbl{font-size:10px;color:#bbb;letter-spacing:1px;text-transform:uppercase;margin-right:2px;}
- .pip{width:11px !important;height:11px !important;border-radius:50% !important;border:2px solid #bbb !important;background:transparent !important;transition:all .3s;display:inline-block !important;}
- .pip.lw{background:#00875a !important;border-color:#00875a !important;}
+ .pip-row{display:flex;gap:4px;margin-top:6px;align-items:center;}
+ .pip-lbl{font-size:10px;color:#C7C7CC;letter-spacing:.5px;text-transform:uppercase;margin-right:2px;}
+ .pip{width:8px !important;height:8px !important;border-radius:50% !important;border:none !important;background:#E5E5EA !important;transition:all .3s;display:inline-block !important;}
+ .pip.lw{background:#34C759 !important;}
 
- .set-row{display:flex;align-items:center;gap:4px;margin-top:3px;}
- .spip{width:11px !important;height:11px !important;border-radius:50% !important;border:2px solid #bbb !important;background:transparent !important;transition:all .3s;display:inline-block !important;}
- .spip.sw{background:#f9a825 !important;border-color:#f9a825 !important;}
+ .set-row{display:flex;align-items:center;gap:4px;margin-top:4px;}
+ .spip{width:8px !important;height:8px !important;border-radius:50% !important;border:none !important;background:#E5E5EA !important;transition:all .3s;display:inline-block !important;}
+ .spip.sw{background:#FF9F0A !important;}
 
  .hstrip{display:none;}
  .hstrip::-webkit-scrollbar{display:none;}
- .hc{font-size:11px;padding:2px 8px;border-radius:3px;background:#f0f0f0;border:1px solid var(--border);white-space:nowrap;flex-shrink:0;color:#777;}
- .hc.p1{border-color:#1a3a2a;color:#4a9;}
- .hc.p2{border-color:#2a1a3a;color:#97a;}
- .hc.bust{border-color:#3a1a1a;color:#a44;}
+ .hc{font-size:11px;padding:2px 8px;border-radius:8px;background:#F2F2F7;border:none;white-space:nowrap;flex-shrink:0;color:#777;}
+ .hc.p1{color:#34C759;}
+ .hc.p2{color:#AF52DE;}
+ .hc.bust{color:#FF3B30;}
 
- .keypad-section{flex:1;display:flex;flex-direction:column;padding:8px 12px;gap:7px;}
- .idisplay{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:7px 14px;display:flex;align-items:center;justify-content:space-between;min-height:44px;}
- .ilbl{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
- .ival{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1px;color:var(--green);min-width:60px;text-align:right;}
+ .keypad-section{flex:1;display:flex;flex-direction:column;padding:6px 12px 10px;gap:8px;}
+ .idisplay{background:var(--card);border:none;border-radius:16px;padding:9px 16px;display:flex;align-items:center;justify-content:space-between;min-height:44px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.05);}
+ .ilbl{font-size:12px;color:var(--muted);letter-spacing:0.2px;}
+ .ival{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:28px;letter-spacing:0.2px;color:var(--green);min-width:60px;text-align:right;font-variant-numeric:tabular-nums;}
 
- .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
- .key{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;padding:14px 8px;border-radius:8px;border:1px solid var(--border) !important;background:var(--card) !important;color:var(--text) !important;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;transition:background .05s;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0.1);-webkit-appearance:none;appearance:none;}
- .key:active{background:#222;transform:scale(.96);border-color:#444;}
+ .kgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+ .key{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:24px;letter-spacing:0.2px;padding:14px 8px;border-radius:16px;border:none !important;background:var(--card) !important;color:var(--text) !important;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;transition:background .08s,transform .08s;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0.05);-webkit-appearance:none;appearance:none;box-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.05);}
+ .key:active{background:#EDEDF2 !important;transform:scale(.96);}
  .key.del{font-size:18px;color:var(--muted);}
- .key.enter{background:var(--green) !important;color:#000 !important;border-color:var(--green) !important;font-size:20px;grid-column:span 2;touch-action:manipulation;}
- .key.enter:active{background:#00c060;transform:scale(.97);}
+ .key.enter{background:var(--green) !important;color:#fff !important;font-size:19px;font-weight:600;grid-column:span 2;touch-action:manipulation;}
+ .key.enter:active{background:#2CA84C !important;transform:scale(.97);}
 
+ /* CLOCK MODE STEPPERS */
+ .stepper-row{display:flex;align-items:center;justify-content:space-between;background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:8px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.04);}
+ .stepper-label{font-size:15px;color:var(--text);font-weight:500;}
+ .stepper-label em{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px;}
+ .stepper{display:flex;align-items:center;gap:14px;}
+ .stepper button{width:34px;height:34px;border-radius:50%;background:#F2F2F7;color:var(--text);font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center;touch-action:manipulation;}
+ .stepper button:active{background:#E5E5EA;transform:scale(.93);}
+ .stepper span{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:20px;min-width:20px;text-align:center;font-variant-numeric:tabular-nums;}
+
+ /* CLOCK MODE ROUNDS LIST */
+ #clockRoundsListWrap{max-height:150px;overflow-y:auto;border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04),0 3px 10px rgba(0,0,0,.04);margin-bottom:2px;}
+ .crr{display:flex;align-items:center;justify-content:space-between;padding:7px 14px;font-size:13px;color:#C7C7CC;opacity:.5;border-bottom:1px solid #F2F2F2;transition:all .2s;}
+ .crr:last-child{border-bottom:none;}
+ .crr.active{opacity:1;background:#E9F9EE;}
+ .crr.done{opacity:.85;color:var(--muted);}
+ .crr-num{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:14px;min-width:44px;color:inherit;}
+ .crr.active .crr-num{color:var(--green);}
+ .crr-result{font-size:11.5px;text-align:right;flex:1;color:inherit;}
+
+ /* DARTZEE */
+ .dz-chip{font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;font-weight:600;padding:12px 4px;border-radius:12px;border:none;background:#FFECEC;color:#FF3B30;touch-action:manipulation;transition:transform .12s;}
+ .dz-chip:active{transform:scale(.96);}
+ .dz-checklist-hdr{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0.2px;margin:0 0 4px;padding:6px 8px;border-radius:8px;background:#F2F2F7;text-align:center;}
+ .dz-checklist-hdr.active{background:#E9F9EE;color:var(--green);}
+ #dzChecklistWrap1,#dzChecklistWrap2{flex:1;overflow-y:auto;min-height:0;}
+ .dz-row{display:flex;align-items:center;gap:3px;padding:3px 2px;border-radius:6px;}
+ .dz-row-num{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:11px;min-width:16px;color:var(--muted);}
+ .dz-dot{flex:1;height:26px;border-radius:7px;background:#EDEDF2;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#AEAEB2;border:none;touch-action:manipulation;transition:transform .1s;}
+ .dz-dot:active{transform:scale(.92);}
+ .dz-dot.hit{background:#E9F9EE;color:var(--green);font-size:13px;}
+ .dz-dot.pending{background:var(--green);color:#fff;}
+ .dz-grid-disabled{opacity:.45;pointer-events:none;}
+
+ /* UITGOOIEN LIST */
+ #fListWrap,#bListWrap{flex:1;overflow-y:auto;}
+ .dz-dot.miss{background:#FFECEC;color:#FF3B30;}
+
+ /* TIC-TAC-TOE */
+ .ttt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;aspect-ratio:1;flex-shrink:0;}
+ .ttt-cell{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:26px;border-radius:16px;border:none;background:var(--card);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 12px rgba(0,0,0,.05);touch-action:manipulation;transition:transform .1s;display:flex;align-items:center;justify-content:center;}
+ .ttt-cell:active{transform:scale(.95);}
+ .ttt-cell.p1{background:var(--green);color:#fff;}
+ .ttt-cell.p2{background:#AF52DE;color:#fff;}
+ .ttt-cell.taken{pointer-events:none;}
+ .ttt-legend{display:flex;justify-content:center;gap:24px;margin-top:12px;font-size:13px;color:var(--muted);}
+ .ttt-legend span{display:flex;align-items:center;gap:6px;}
+ .ttt-swatch{width:12px;height:12px;border-radius:4px;display:inline-block;}
+ .ttt-swatch.p1{background:var(--green);}
+ .ttt-swatch.p2{background:#AF52DE;}
 
 
 
@@ -139,16 +189,16 @@
    pointer-events: none; gap: 8px;
  }
  .bust-overlay-text {
-   font-family: 'Bebas Neue', sans-serif;
-   font-size: 130px; letter-spacing: 6px;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
+   font-size: 130px; letter-spacing: 0.5px;
    color: var(--red);
    text-shadow: 0 0 50px rgba(255,23,68,0.9), 0 0 100px rgba(255,23,68,0.4);
    opacity: 0;
    animation: bust-pop 1.6s ease forwards;
  }
  .bust-overlay-sub {
-   font-family: 'Bebas Neue', sans-serif;
-   font-size: 28px; letter-spacing: 3px;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
+   font-size: 28px; letter-spacing: 0.5px;
    color: #ff6b6b;
    opacity: 0;
    animation: bust-sub 1.6s ease forwards;
@@ -180,8 +230,8 @@
    animation: popup-bounce 2.0s cubic-bezier(0.2,0.8,0.3,1) forwards;
  }
  .score-popup-label {
-   font-family: 'Bebas Neue', sans-serif;
-   font-size: 32px; letter-spacing: 4px;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
+   font-size: 32px; letter-spacing: 0.5px;
    color: #ff9800;
    text-shadow: 0 0 20px rgba(255,152,0,0.7);
    opacity: 0;
@@ -204,8 +254,8 @@
    pointer-events: none;
  }
  .madhouse-text {
-   font-family: 'Bebas Neue', sans-serif;
-   font-size: 96px; letter-spacing: 4px;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
+   font-size: 96px; letter-spacing: 0.5px;
    color: #ff6d00;
    text-shadow: 0 0 40px rgba(255,109,0,0.9), 0 0 80px rgba(255,109,0,0.5);
    opacity: 0;
@@ -227,8 +277,8 @@
    pointer-events: none;
  }
  .madhouse-sub-text {
-   font-family: 'Bebas Neue', sans-serif;
-   font-size: 28px; letter-spacing: 3px;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
+   font-size: 28px; letter-spacing: 0.5px;
    color: #ff6d00;
    opacity: 0;
    animation: madhouse-sub-anim 2.2s ease forwards;
@@ -248,7 +298,7 @@
    pointer-events: none;
  }
  .score-flash-num {
-   font-family: 'Bebas Neue', sans-serif;
+   font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700;
    font-size: 180px; font-weight: 900;
    color: var(--green);
    text-shadow: 0 0 60px rgba(0,230,118,0.8), 0 0 120px rgba(0,230,118,0.4);
@@ -272,104 +322,113 @@
  /* STATS BAR */
  .stats-bar {
    display: grid; grid-template-columns: 1fr 1fr;
-   border-bottom: 1px solid var(--border);
-   background: #eeeee8;
+   background: var(--bg); gap:10px; padding:0 12px 10px;
  }
  .stats-cell {
-   padding: 4px 12px; border-right: 1px solid var(--border);
-   display: flex; flex-direction: column; gap: 1px;
+   padding: 8px 14px; display: flex; flex-direction: column; gap: 2px;
+   background: #fff; border-radius: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.04);
  }
- .stats-cell:last-child { border-right: none; }
  .stats-row { display: flex; justify-content: space-between; align-items: center; }
- .stats-label { font-size: 10px; color: #aaa; letter-spacing: 1px; text-transform: uppercase; }
- .stats-val { color: #444; font-size:11px; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; color: #999; }
+ .stats-label { font-size: 11px; color: #AEAEB2; letter-spacing: 0.2px; }
+ .stats-val { font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.2px; color: #AEAEB2; }
  .stats-val.highlight { color: var(--green); }
- .stats-avg { color: #444; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: #444; letter-spacing: 1px; }
+ .stats-avg { font-family: ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif; font-weight: 700; font-size: 20px; color: var(--text); letter-spacing: 0.2px; }
  .stats-avg.leading { color: var(--green); }
 
  /* COACH */
- .coach-box{padding:6px 14px;border-bottom:1px solid var(--border);background:#e8f5ee;min-height:30px;display:flex;align-items:center;gap:8px;}
- .coach-label{font-size:10px;color:#00875a;letter-spacing:1px;text-transform:uppercase;flex-shrink:0;}
- .coach-route{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;color:var(--green);}
- .coach-arrow{color:#00875a;margin:0 2px;}
+ .coach-box{margin:0 12px 10px;padding:10px 16px;border-radius:14px;background:#E9F9EE;min-height:30px;display:flex;align-items:center;gap:8px;}
+ .coach-label{font-size:11px;color:#34C759;letter-spacing:0.2px;flex-shrink:0;font-weight:600;}
+ .coach-route{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:24px;letter-spacing:0.2px;color:var(--green);font-variant-numeric:tabular-nums;}
+ .coach-arrow{color:#34C759;margin:0 2px;}
  .coach-finish{color:var(--gold);}
- .coach-empty{font-size:11px;color:#1a1a1a;letter-spacing:1px;}
+ .coach-empty{font-size:12px;color:#8E8E93;letter-spacing:0.1px;}
 
  /* OVERLAYS */
  .overlay{display:none;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;}
  .overlay.show{display:flex;animation:fin .3s ease;}
  @keyframes fin{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
 
+ /* iOS-style action sheet variant for decision screens */
+ .overlay.sheet{background:rgba(0,0,0,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);align-items:flex-end;padding:0;}
+ .overlay.sheet.show{animation:sheetFade .25s ease;}
+ @keyframes sheetFade{from{opacity:0}to{opacity:1}}
+ .sheet-card{width:100%;max-width:560px;margin:0 auto;background:var(--card);border-radius:24px 24px 0 0;padding:28px 24px calc(28px + env(safe-area-inset-bottom));box-shadow:0 -8px 40px rgba(0,0,0,.18);display:flex;flex-direction:column;align-items:center;text-align:center;animation:sheetUp .38s cubic-bezier(0.32,0.72,0,1);}
+ @keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
  /* Who starts */
  #startsOverlay{background:#ffffff;}
- .st-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:#1a1a1a;margin-bottom:8px;}
- .st-sub{font-size:12px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-bottom:26px;}
- .st-btns{display:flex;flex-direction:column;gap:12px;width:100%;max-width:280px;}
- .st-btn{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;padding:16px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;transition:all .15s;}
- .st-btn:active{transform:scale(.97);}
- .st-btn.t{border-color:#00875a;color:#00875a;}
- .st-btn.r{border-color:#888;color:#1a1a1a;}
+ .st-title{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:22px;letter-spacing:0.2px;color:var(--text);margin-bottom:4px;}
+ .st-sub{font-size:13px;color:var(--muted);letter-spacing:0.2px;margin-bottom:22px;}
+ .st-btns{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px;}
+ .st-btn{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:19px;letter-spacing:0.2px;padding:16px;border-radius:14px;border:none;background:#F2F2F7;color:var(--text);cursor:pointer;transition:transform .12s,opacity .12s;}
+ .st-btn:active{transform:scale(.97);opacity:.75;}
+ .st-btn.t{background:var(--green);color:#fff;}
+ .st-btn.r{background:#F2F2F7;color:var(--text);}
+ .pc-btn{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:19px;letter-spacing:0.2px;padding:16px;border-radius:14px;border:none;background:#F2F2F7;color:var(--text);cursor:pointer;transition:transform .12s,opacity .12s;}
+ .pc-btn:active{transform:scale(.97);opacity:.75;}
+ .pc-btn.t{background:var(--green);color:#fff;}
+ .pc-btn.r{background:#F2F2F7;color:var(--text);}
+ .name-err{font-size:12px;color:#FF3B30;letter-spacing:.2px;margin-top:-8px;margin-bottom:12px;min-height:14px;}
 
  /* Leg banner */
  #legBanner{background:rgba(0,0,0,.8);z-index:150;}
- .lb-title{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:3px;color:var(--green);}
+ .lb-title{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:34px;letter-spacing:0.5px;color:var(--green);}
  .lb-sub{font-size:13px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:6px;}
- .lb-btn{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;padding:14px 32px;border-radius:8px;border:1px solid var(--green);background:transparent;color:var(--green);cursor:pointer;margin-top:16px;}
- .lb-btn:active{background:#e8f5ee;}
+ .lb-btn{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:18px;letter-spacing:0.2px;padding:15px 32px;border-radius:14px;border:none;background:var(--green);color:#fff;cursor:pointer;margin-top:16px;width:100%;max-width:320px;transition:transform .12s,opacity .12s;}
+ .lb-btn:active{transform:scale(.97);opacity:.85;}
 
  /* Thomas win */
  #thomasWin{background:rgba(0,0,0,.85);}
  canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99;display:none;}
  .wc{z-index:101;display:flex;flex-direction:column;align-items:center;gap:14px;}
  .w-emoji{font-size:70px;}
- .w-title{font-family:'Bebas Neue',sans-serif;font-size:50px;letter-spacing:4px;}
- .w-sub{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
+ .w-title{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:50px;letter-spacing:0.5px;}
+ .w-sub{font-size:12px;letter-spacing:0.3px;text-transform:uppercase;color:var(--muted);}
  .w-actions{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:10px;}
- .w-btn{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;padding:13px;border-radius:8px;border:none;cursor:pointer;transition:all .15s;}
- .w-btn.pri{background:var(--green);color:#000;}
- .w-btn.sec{background:transparent;border:1px solid var(--border);color:var(--muted);}
- .w-btn:active{transform:scale(.97);}
+ .w-btn{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:18px;letter-spacing:0.2px;padding:15px;border-radius:14px;border:none;cursor:pointer;transition:transform .12s,opacity .12s;}
+ .w-btn.pri{background:var(--green);color:#fff;}
+ .w-btn.sec{background:rgba(255,255,255,.12);border:none;color:#fff;}
+ .w-btn:active{transform:scale(.97);opacity:.85;}
 
  /* Rick win */
- #rickWin{background:rgba(10,0,0,.92);}
- .boo-t{font-family:'Bebas Neue',sans-serif;font-size:58px;letter-spacing:3px;color:var(--red);text-shadow:0 0 30px rgba(255,23,68,.5);}
- .boo-s{font-family:'Bebas Neue',sans-serif;font-size:23px;letter-spacing:2px;color:#c44;}
- .boo-q{font-size:12px;color:#555;letter-spacing:.5px;font-style:italic;max-width:270px;margin-top:4px;}
+ #rickWin{background:rgba(0,0,0,.85);}
 
  /* History modal */
- .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:200;overflow-y:auto;padding:20px 16px 40px;}
+ .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);z-index:200;overflow-y:auto;padding:20px 16px 40px;}
  .modal-bg.show{display:block;animation:fin .2s ease;}
  .mhdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;padding-top:8px;}
- .mtitle{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--gold);}
- .mclose{font-size:22px;background:none;border:none;color:var(--muted);cursor:pointer;padding:4px 8px;}
- .mcard{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;}
- .mcard-title{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
- .srow{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:6px 10px;border-radius:6px;background:#f0f0f0;margin-bottom:5px;}
- .srow-num{color:var(--muted);font-size:11px;letter-spacing:1px;min-width:44px;}
- .srow-res{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+ .mtitle{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:22px;letter-spacing:0.2px;color:var(--text);}
+ .mclose{font-size:15px;background:#fff;border:none;border-radius:50%;width:30px;height:30px;color:var(--muted);cursor:pointer;padding:0;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+ .mcard{background:var(--card);border:none;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 14px rgba(0,0,0,.05);}
+ .mcard-title{font-size:12px;color:var(--muted);letter-spacing:0.2px;margin-bottom:10px;}
+ .srow{display:flex;align-items:center;justify-content:space-between;font-size:13px;padding:8px 12px;border-radius:10px;background:#F2F2F7;margin-bottom:5px;}
+ .srow-num{color:var(--muted);font-size:12px;letter-spacing:0.2px;min-width:44px;}
+ .srow-res{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:18px;letter-spacing:0.2px;font-variant-numeric:tabular-nums;}
  .srow.tw .srow-res{color:var(--green);}
- .srow.rw .srow-res{color:#c8a0e0;}
- .srow-who{font-size:11px;color:#666;}
- .mtotal{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2px;color:var(--gold);margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
- .no-hist{font-size:13px;color:#bbb;letter-spacing:1px;text-align:center;padding:40px 0;}
+ .srow.rw .srow-res{color:#AF52DE;}
+ .srow-who{font-size:12px;color:#8E8E93;}
+ .mtotal{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:14px;letter-spacing:0.2px;color:var(--gold);margin-top:10px;padding-top:10px;border-top:1px solid #F0F0F0;}
+ .no-hist{font-size:14px;color:#AEAEB2;letter-spacing:0.1px;text-align:center;padding:40px 0;}
 
  /* CONFIRM DIALOG */
  .confirm-bg {
-   display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85);
+   display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
    z-index:300; align-items:center; justify-content:center;
  }
  .confirm-bg.show { display:flex; }
  .confirm-box {
-   background:#f0f0f0; border:1px solid #333; border-radius:12px;
+   background:#fff; border:none; border-radius:20px;
    padding:24px; width:280px; text-align:center;
+   box-shadow:0 20px 60px rgba(0,0,0,.25);
  }
- .confirm-title { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:2px; color:#f0f0f0; margin-bottom:8px; }
- .confirm-sub { font-size:12px; color:#555; letter-spacing:1px; margin-bottom:20px; }
+ .confirm-title { font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700; font-size:18px; letter-spacing:0.2px; color:var(--text); margin-bottom:6px; }
+ .confirm-sub { font-size:13px; color:var(--muted); letter-spacing:0.1px; margin-bottom:20px; }
  .confirm-btns { display:flex; gap:10px; }
- .confirm-btn { font-family:'Bebas Neue',sans-serif; font-size:18px; letter-spacing:1px; padding:12px; border-radius:8px; cursor:pointer; flex:1; border:none; transition:all .15s; }
- .confirm-btn.cancel { background:#2a2a2a; color:#555; }
- .confirm-btn.danger { background:#ff1744; color:#000; }
- .confirm-btn:active { transform:scale(.97); }
+ .confirm-btn { font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600; font-size:16px; letter-spacing:0.1px; padding:12px; border-radius:12px; cursor:pointer; flex:1; border:none; transition:transform .12s,opacity .12s; }
+ .confirm-btn.cancel { background:#F2F2F7; color:var(--text); }
+ .confirm-btn.danger { background:#FF3B30; color:#fff; }
+ .confirm-btn:active { transform:scale(.97); opacity:.85; }
+
 
  /* BOTTOM NAV */
  .bottom-nav {
@@ -379,7 +438,7 @@
    z-index: 50; padding-bottom: env(safe-area-inset-bottom);
  }
  .nav-btn {
-   flex: 1; font-family: 'DM Mono', monospace; font-size: 11px;
+   flex: 1; font-family: -apple-system,BlinkMacSystemFont,sans-serif; font-size: 11px;
    padding: 10px 8px; border: none; background: transparent;
    color: var(--muted); cursor: pointer; letter-spacing: 1px;
    text-transform: uppercase; touch-action: manipulation;
@@ -402,11 +461,11 @@
 <div class="madhouse-sub" id="madhouseSub"></div>
 
 <header>
- <div class="hdr-title">🎯 501 DARTS</div>
+ <div class="hdr-title" id="hdrTitle">🎯 501 DARTS</div>
  <div style="display:flex;gap:6px;">
-   <button onclick="showHistory()" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:transparent;color:#888;cursor:pointer;touch-action:manipulation;">📋</button>
-   <button onclick="newMatch()" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:transparent;color:#888;cursor:pointer;touch-action:manipulation;">↺</button>
-   <button onclick="openSettings()" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:6px 10px;border-radius:6px;border:1px solid #ddd;background:transparent;color:#888;cursor:pointer;touch-action:manipulation;">⚙️</button>
+   <button onclick="showHistory()" style="font-size:15px;width:34px;height:34px;border-radius:50%;border:none;background:#fff;color:#636366;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.04);">📋</button>
+   <button onclick="newMatch()" style="font-size:15px;width:34px;height:34px;border-radius:50%;border:none;background:#fff;color:#636366;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.04);">↺</button>
+   <button onclick="openSettings()" style="font-size:15px;width:34px;height:34px;border-radius:50%;border:none;background:#fff;color:#636366;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.04);">⚙️</button>
  </div>
 </header>
 
@@ -424,7 +483,7 @@
    <div class="sbig" id="p1s">501</div>
    <div class="bust-lbl">BUST!</div>
    <div class="last-t" id="p1l"></div>
-   <div class="pip-row">
+   <div class="pip-row" id="p1pipRow">
      <span class="pip-lbl">Legs</span>
      <div class="pip" id="p1p0"></div><div class="pip" id="p1p1"></div>
    </div>
@@ -435,7 +494,7 @@
    <div class="sbig" id="p2s">501</div>
    <div class="bust-lbl">BUST!</div>
    <div class="last-t" id="p2l"></div>
-   <div class="pip-row">
+   <div class="pip-row" id="p2pipRow">
      <span class="pip-lbl">Legs</span>
      <div class="pip" id="p2p0"></div><div class="pip" id="p2p1"></div>
    </div>
@@ -446,9 +505,9 @@
 
 <div class="stats-bar" id="statsBar">
  <!-- Tab buttons -->
- <div style="grid-column:1/3;display:flex;border-bottom:1px solid #ddd;">
-   <button onclick="switchStatTab('leg')" id="tab-leg" style="flex:1;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px;border:none;background:#f0f0f0;color:#00875a;border-bottom:2px solid #00875a;cursor:pointer;touch-action:manipulation;">Leg</button>
-   <button onclick="switchStatTab('day')" id="tab-day" style="flex:1;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:5px;border:none;background:transparent;color:#888;border-bottom:2px solid transparent;cursor:pointer;touch-action:manipulation;">Day</button>
+ <div style="grid-column:1/3;display:flex;background:#E5E5EA;border-radius:10px;padding:2px;margin-bottom:2px;">
+   <button onclick="switchStatTab('leg')" id="tab-leg" style="flex:1;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:600;padding:6px;border-radius:8px;border:none;background:#fff;color:#1C1C1E;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 2px rgba(0,0,0,.08);">Leg</button>
+   <button onclick="switchStatTab('day')" id="tab-day" style="flex:1;font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:600;padding:6px;border-radius:8px;border:none;background:transparent;color:#8E8E93;cursor:pointer;touch-action:manipulation;">Day</button>
  </div>
  <!-- Left cell -->
  <div class="stats-cell">
@@ -488,7 +547,7 @@
 </div>
 <div class="hstrip" id="hs"><span style="font-size:11px;color:#bbb;letter-spacing:1px">— THROW HISTORY —</span></div>
 
-<div class="keypad-section">
+<div class="keypad-section" id="keypadSection">
  <div class="idisplay">
    <span class="ilbl">Score</span>
    <span class="ival" id="iv">—</span>
@@ -505,52 +564,206 @@
    <button class="key" onclick="kp('9')">9</button>
    <button class="key del" onclick="kp('del')" style="font-size:30px;color:#1a1a1a !important;">⌫</button>
    <button class="key" onclick="kp('0')">0</button>
-   <button class="key" onclick="recordBust()" style="background:#fde8e8 !important;border-color:#ffb3b3 !important;color:#d32f2f !important;font-size:16px;touch-action:manipulation;">💥 BUST</button>
+   <button class="key" onclick="recordBust()" style="background:#fde8e8 !important;border-color:#ffb3b3 !important;color:#FF3B30 !important;font-size:16px;touch-action:manipulation;">💥 BUST</button>
    <button class="key enter" onclick="sub()" style="grid-column:span 3;">ENTER</button>
  </div>
  <div style="display:flex;justify-content:flex-end;margin-top:2px;">
-   <button id="undoBtn" onclick="undoLast()" style="font-family:DM Mono,monospace;font-size:11px;padding:6px 14px;border-radius:4px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;letter-spacing:1px;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .2s;touch-action:manipulation;">↩ Undo</button>
+   <button id="undoBtn" onclick="undoLast()" style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;font-weight:600;padding:7px 14px;border-radius:10px;border:none;background:#F2F2F7;color:var(--muted);cursor:pointer;letter-spacing:0.1px;opacity:0;pointer-events:none;transition:opacity .2s;touch-action:manipulation;">↩ Undo</button>
  </div>
 
 </div>
 
+<!-- CLOCK MODE ENTRY (Van 20 naar 1) -->
+<div class="keypad-section" id="clockSection" style="display:none;">
+ <div class="idisplay">
+   <span class="ilbl" id="clockRoundLbl">Doel: 20</span>
+   <span class="ival" id="clockPreview" style="font-size:20px;">0 pt</span>
+ </div>
+ <div id="clockRoundsListWrap">
+   <div id="clockRoundsList"></div>
+ </div>
+ <div id="clockNumberSteppers">
+   <div class="stepper-row">
+     <span class="stepper-label">Enkel <em>(1pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('s',-1)">–</button><span id="clockS">0</span><button onclick="clockStep('s',1)">+</button></div>
+   </div>
+   <div class="stepper-row">
+     <span class="stepper-label">Dubbel <em>(2pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('d',-1)">–</button><span id="clockD">0</span><button onclick="clockStep('d',1)">+</button></div>
+   </div>
+   <div class="stepper-row">
+     <span class="stepper-label">Trippel <em>(3pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('t',-1)">–</button><span id="clockT">0</span><button onclick="clockStep('t',1)">+</button></div>
+   </div>
+   <div class="stepper-row">
+     <span class="stepper-label">Mis <em>(0pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('miss',-1)">–</button><span id="clockMiss">0</span><button onclick="clockStep('miss',1)">+</button></div>
+   </div>
+ </div>
+ <div id="clockBullSteppers" style="display:none;">
+   <div class="stepper-row">
+     <span class="stepper-label">Buiten-bull <em>(2pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('ob',-1)">–</button><span id="clockOB">0</span><button onclick="clockStep('ob',1)">+</button></div>
+   </div>
+   <div class="stepper-row">
+     <span class="stepper-label">Bullseye <em>(5pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('bull',-1)">–</button><span id="clockBull">0</span><button onclick="clockStep('bull',1)">+</button></div>
+   </div>
+   <div class="stepper-row">
+     <span class="stepper-label">Mis <em>(0pt)</em></span>
+     <div class="stepper"><button onclick="clockStep('miss',-1)">–</button><span id="clockBullMiss">0</span><button onclick="clockStep('miss',1)">+</button></div>
+   </div>
+ </div>
+ <div class="name-err" id="clockErr" style="min-height:14px;"></div>
+ <button class="key enter" style="width:100%;border-radius:16px;padding:16px;" onclick="submitClockVisit()">ENTER</button>
+</div>
+
+<!-- DARTZEE ENTRY -->
+<div class="keypad-section" id="dartzeeSection" style="display:none;">
+ <div class="idisplay">
+   <span class="ilbl" id="dzActiveLbl">Beurt van Thomas</span>
+   <span class="ival" id="dzPending" style="font-size:15px;">— · — · —</span>
+ </div>
+ <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+   <button id="dzUndoBtn" onclick="undoDartzeeDart()" style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:13px;font-weight:600;padding:10px 16px;border-radius:12px;border:none;background:#F2F2F7;color:var(--muted);">↩ Wis</button>
+ </div>
+ <div style="display:flex;gap:8px;flex:1;min-height:0;">
+   <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+     <div class="dz-checklist-hdr" id="dzChecklistHdr1">Thomas — 0/62</div>
+     <div id="dzChecklistWrap1"><div id="dzChecklist1"></div></div>
+   </div>
+   <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+     <div class="dz-checklist-hdr" id="dzChecklistHdr2">Rick — 0/62</div>
+     <div id="dzChecklistWrap2"><div id="dzChecklist2"></div></div>
+   </div>
+ </div>
+ <button id="dzConfirmBtn" onclick="confirmDartzeeTurn()" class="key enter" style="width:100%;border-radius:14px;padding:14px;margin-top:8px;">Beurt beëindigd</button>
+</div>
+
+<!-- UITGOOIEN ENTRY -->
+<div class="keypad-section" id="finishSection" style="display:none;">
+ <div class="idisplay">
+   <span class="ilbl" id="fRoundLbl">Ronde 1/20</span>
+   <span class="ival" id="fActiveLbl" style="font-size:15px;">Beurt van Thomas</span>
+ </div>
+ <div style="background:var(--card);border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.06);margin-bottom:12px;">
+   <div style="font-size:12px;color:var(--muted);letter-spacing:0.3px;margin-bottom:4px;">Uitgooien</div>
+   <div id="fTarget" style="font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:48px;color:var(--text);line-height:1;">40</div>
+   <div id="fRoute" style="font-size:13px;color:var(--green);font-weight:600;margin-top:6px;letter-spacing:0.5px;"></div>
+ </div>
+ <div style="display:flex;gap:10px;margin-bottom:12px;">
+   <button onclick="logFinishResult(false)" style="flex:1;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:18px;padding:16px;border-radius:16px;border:none;background:#FFECEC;color:#FF3B30;">✗ Gemist</button>
+   <button onclick="logFinishResult(true)" style="flex:1;font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:18px;padding:16px;border-radius:16px;border:none;background:var(--green);color:#fff;">✓ Gelukt</button>
+ </div>
+ <div class="dz-checklist-hdr" id="fListHdr">Voortgang — ronde 1/20</div>
+ <div id="fListWrap"><div id="fList"></div></div>
+</div>
+
+<!-- BOB'S 27 ENTRY -->
+<div class="keypad-section" id="bob27Section" style="display:none;">
+ <div class="idisplay">
+   <span class="ilbl" id="bRoundLbl">Ronde 1/20</span>
+   <span class="ival" id="bActiveLbl" style="font-size:15px;">Beurt van Thomas</span>
+ </div>
+ <div style="background:var(--card);border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(0,0,0,.06);margin-bottom:12px;">
+   <div style="font-size:12px;color:var(--muted);letter-spacing:0.3px;margin-bottom:4px;">Mik op</div>
+   <div id="bTarget" style="font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:48px;color:var(--text);line-height:1;">D1</div>
+   <div id="bPreview" style="font-size:13px;color:var(--muted);font-weight:600;margin-top:6px;letter-spacing:0.5px;">0 pijlen raak · +0 pt</div>
+ </div>
+ <div class="stepper-row">
+   <span class="stepper-label">Keer geraakt <em>(van 3 pijlen)</em></span>
+   <div class="stepper"><button onclick="bob27Step(-1)">–</button><span id="bHits">0</span><button onclick="bob27Step(1)">+</button></div>
+ </div>
+ <button class="key enter" style="width:100%;border-radius:14px;padding:14px;margin-top:4px;margin-bottom:12px;" onclick="confirmBob27Turn()">Beurt bevestigd</button>
+ <div class="dz-checklist-hdr" id="bListHdr">Voortgang — ronde 1/20</div>
+ <div id="bListWrap"><div id="bList"></div></div>
+</div>
+
+<!-- TIC-TAC-TOE ENTRY -->
+<div class="keypad-section" id="tttSection" style="display:none;">
+ <div class="idisplay">
+   <span class="ilbl" id="tttActiveLbl">Beurt van Thomas</span>
+   <span class="ival" id="tttHint" style="font-size:13px;">tik trippel die je raakte</span>
+ </div>
+ <div class="ttt-grid" id="tttGrid"></div>
+ <div class="ttt-legend">
+   <span><span class="ttt-swatch p1"></span><span id="tttLegend1">Thomas</span></span>
+   <span><span class="ttt-swatch p2"></span><span id="tttLegend2">Rick</span></span>
+ </div>
+ <button class="key enter" style="width:100%;border-radius:14px;padding:14px;margin-top:12px;" onclick="endTttTurn()">Beurt beëindigd</button>
+</div>
+
+<!-- NAME ENTRY -->
+<div class="overlay sheet" id="nameEntryOverlay"><div class="sheet-card">
+ <div class="st-title">Wie speelt er?</div>
+ <div class="st-sub" id="nameEntrySub">Vul beide namen in</div>
+ <div class="settings-field" style="width:100%;max-width:280px;">
+   <label>Speler 1 (links)</label>
+   <input type="text" id="nameEntryInput1" maxlength="12" autocomplete="off"/>
+ </div>
+ <div class="name-err" id="nameErr1"></div>
+ <div id="nameField2">
+   <div class="settings-field" style="width:100%;max-width:280px;">
+     <label>Speler 2 (rechts)</label>
+     <input type="text" id="nameEntryInput2" maxlength="12" autocomplete="off"/>
+   </div>
+   <div class="name-err" id="nameErr2"></div>
+ </div>
+ <button class="lb-btn" onclick="confirmNameEntry()">Verder →</button>
+</div></div>
+
 <!-- HOW MANY PLAYERS -->
-<div class="overlay" id="playerCountOverlay">
+<div class="overlay sheet" id="playerCountOverlay"><div class="sheet-card">
  <div class="st-title">Met hoeveel spelers?</div>
  <div class="st-sub">Kies je opstelling</div>
  <div class="st-btns">
-   <button class="st-btn t" onclick="choosePlayerCount(1)">1 Speler (vs CPU)</button>
-   <button class="st-btn r" onclick="choosePlayerCount(2)">2 Spelers</button>
+   <button class="pc-btn t" onclick="choosePlayerCount(1)">1 Speler (vs CPU)</button>
+   <button class="pc-btn r" onclick="choosePlayerCount(2)">2 Spelers</button>
  </div>
-</div>
+</div></div>
+
+<!-- GAME VARIANT -->
+<div class="overlay sheet" id="gameVariantOverlay"><div class="sheet-card">
+ <div class="st-title">Welke variant?</div>
+ <div class="st-sub">Kies je spelvorm</div>
+ <div class="st-btns">
+   <button class="pc-btn t" onclick="chooseVariant(501)">501</button>
+   <button class="pc-btn r" onclick="chooseVariant(301)">301</button>
+   <button class="pc-btn r" onclick="chooseVariant('clock')">Van 20 naar 1</button>
+   <button class="pc-btn r" onclick="chooseVariant('dartzee')">Dartzee</button>
+   <button class="pc-btn r" onclick="chooseVariant('finish')">Uitgooien</button>
+   <button class="pc-btn r" onclick="chooseVariant('bob27')">Bob's 27</button>
+   <button class="pc-btn r" onclick="chooseVariant('ttt')">Tic-Tac-Toe</button>
+ </div>
+</div></div>
 
 <!-- CPU LEVEL SETUP -->
-<div class="overlay" id="cpuSetupOverlay">
+<div class="overlay sheet" id="cpuSetupOverlay"><div class="sheet-card">
  <div class="st-title">CPU-niveau</div>
  <div class="st-sub">Gemiddelde per 3 pijlen</div>
  <div class="settings-field" style="width:100%;max-width:280px;">
    <input type="number" id="cpuSetupAvgInput" step="0.5" min="10" max="130" inputmode="decimal" placeholder="42.5"/>
    <div style="font-size:10px;color:#aaa;letter-spacing:.5px;margin-top:6px;">Bijv. 30 (beginner), 45 (gemiddeld), 60 (goed), 80+ (pro)</div>
  </div>
- <button class="lb-btn" style="margin-top:20px;border-color:#00875a;color:#00875a;" onclick="confirmCpuSetup()">Verder →</button>
-</div>
+ <button class="lb-btn" onclick="confirmCpuSetup()">Verder →</button>
+</div></div>
 
 <!-- WHO STARTS -->
-<div class="overlay" id="startsOverlay">
+<div class="overlay sheet" id="startsOverlay"><div class="sheet-card">
  <div class="st-title" id="stTitle">Who throws first?</div>
  <div class="st-sub" id="stSub">Leg 1 · Set 1</div>
  <div class="st-btns">
    <button class="st-btn t" onclick="chooseStarter(0)">Thomas</button>
    <button class="st-btn r" onclick="chooseStarter(1)">Rick</button>
  </div>
-</div>
+</div></div>
 
 <!-- LEG BANNER -->
 <div class="overlay" id="legBanner" style="background:#ffffff;z-index:150;">
  <div style="font-size:52px;margin-bottom:8px;">🎯</div>
- <div id="lbTitle" style="font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:3px;color:#00875a;text-align:center;line-height:1.1;"></div>
+ <div id="lbTitle" style="font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:42px;letter-spacing:0.5px;color:#34C759;text-align:center;line-height:1.1;"></div>
  <div id="lbSub" style="font-size:13px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-top:8px;text-align:center;"></div>
- <button onclick="nextLeg()" style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;padding:16px 40px;border-radius:8px;border:none;background:#00875a;color:#ffffff;cursor:pointer;margin-top:28px;touch-action:manipulation;">Start Next Leg →</button>
+ <button onclick="nextLeg()" style="font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:600;font-size:19px;letter-spacing:0.2px;padding:16px 40px;border-radius:14px;border:none;background:#34C759;color:#ffffff;cursor:pointer;margin-top:28px;touch-action:manipulation;">Start Next Leg →</button>
 </div>
 
 <!-- THOMAS WINS -->
@@ -566,15 +779,15 @@
  </div>
 </div>
 
-<!-- RICK WINS -->
+<!-- PLAYER 2 WINS -->
 <div class="overlay" id="rickWin">
  <div class="wc">
-   <div id="booE" style="margin-bottom:8px;">🎭</div>
-   <div class="boo-t" id="booT">BOOOO!</div>
-   <div class="boo-s">We don't like it!</div>
-   <div class="boo-q" id="booQ">"That was the worst thing I have ever seen!" — Statler</div>
-   <div class="w-actions" style="margin-top:14px;">
-     <button class="w-btn sec" onclick="nextSet()" style="border-color:#500;color:#a44;">Next Set (if we must…)</button>
+   <div class="w-emoji">🎯🏆🎉</div>
+   <div class="w-title" id="rwTitle" style="color:#AF52DE;text-shadow:0 0 40px rgba(175,82,222,.5);">RICK WINS!</div>
+   <div class="w-sub" id="rwSub"></div>
+   <div class="w-actions">
+     <button class="w-btn pri" id="rwNext" onclick="nextSet()" style="background:#AF52DE;">Next Set</button>
+     <button class="w-btn sec" onclick="newMatch()">New Match</button>
    </div>
  </div>
 </div>
@@ -595,7 +808,7 @@
  <div class="mhdr">
    <div class="mtitle">📋 History</div>
    <div style="display:flex;gap:8px;align-items:center;">
-     <button onclick="clearHistory()" style="font-family:DM Mono,monospace;font-size:11px;padding:5px 10px;border-radius:4px;border:1px solid #500;background:transparent;color:#a44;cursor:pointer;letter-spacing:1px;text-transform:uppercase;">🗑 Clear</button>
+     <button onclick="clearHistory()" style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;font-size:12px;font-weight:600;padding:6px 12px;border-radius:10px;border:none;background:#FFECEC;color:#FF3B30;cursor:pointer;letter-spacing:0.1px;">🗑 Clear</button>
      <button class="mclose" onclick="hideHistory()">✕</button>
    </div>
  </div>
@@ -604,6 +817,7 @@
 
 <script>
 // ── STATE ──────────────────────────────────────────────────────────────────
+let matchVariant = 501; // 501 or 301 — chosen via the game-variant sheet
 let G = {
  setNum: 1, legInSet: 1,
  firstSetStarter: null,   // 0 or 1 — chosen at start of match
@@ -631,16 +845,20 @@ let G = {
    {darts:0, totalScore:0, tons:0, highScore:0},  // Thomas — today
    {darts:0, totalScore:0, tons:0, highScore:0},
  ],
+ clockRound: 20,           // 20..1, then 'BULL' — only used when matchVariant==='clock'
+ clockThrown: [false, false],
+ clockLog: {},             // {round: [{name, pts}, ...]} — throws logged per round for the list
+ dartzeeGrid: null,        // [gridP1, gridP2] — set when matchVariant==='dartzee'
+ dartzeePending: [],       // up to 3 {type, num} entries for the current turn
+ finishRound: 1,           // 1..20 — only used when matchVariant==='finish'
+ finishThrown: [false, false],
+ finishTarget: null,       // the checkout number both players attempt this round
+ finishLog: {},            // {round: {target, p1:null|true|false, p2:null|true|false}}
+ bob27Round: 1,             // 1..20 — only used when matchVariant==='bob27'
+ bob27Thrown: [false, false],
+ bob27Log: {},              // {round: {p1:delta|null, p2:delta|null}}
+ tttGrid: null,             // array of 9 {num, owner:null|0|1}
 };
-
-const MUPPET = [
- {e:'😤', q:'"That was the worst thing I have ever seen!" — Statler'},
- {e:'👎', q:'"Boo! Get off the stage!" — Waldorf'},
- {e:'🙈', q:'"Terrible! Absolutely terrible!" — Statler'},
- {e:'😩', q:'"I\'ve seen better from a broken dartboard!" — Waldorf'},
- {e:'😒', q:'"Do we have to watch this every time?!" — Statler'},
- {e:'🎭', q:'"BOOOO! And we mean it!" — Statler & Waldorf'},
-];
 
 // ── NEW MATCH ──────────────────────────────────────────────────────────────
 function newMatch() {
@@ -649,7 +867,10 @@ function newMatch() {
  const ub=document.getElementById('undoBtn');if(ub){ub.style.opacity='0';ub.style.pointerEvents='none';}
  G = {setNum:1,legInSet:1,firstSetStarter:null,setStarter:null,activePlayer:null,
       scores:[501,501],legsWon:[0,0],setsWon:[0,0],throws:[],currentSetData:[],matchSets:[],
-      stats:[{darts:0,totalScore:0,tons:0,max180:0,highScore:0},{darts:0,totalScore:0,tons:0,max180:0,highScore:0}],legStats:[{darts:0,totalScore:0,tons:0,highScore:0},{darts:0,totalScore:0,tons:0,highScore:0}],setStats:[{darts:0,totalScore:0},{darts:0,totalScore:0}],dayStats:[{darts:0,totalScore:0,tons:0,highScore:0},{darts:0,totalScore:0,tons:0,highScore:0}]};
+      stats:[{darts:0,totalScore:0,tons:0,max180:0,highScore:0},{darts:0,totalScore:0,tons:0,max180:0,highScore:0}],legStats:[{darts:0,totalScore:0,tons:0,highScore:0},{darts:0,totalScore:0,tons:0,highScore:0}],setStats:[{darts:0,totalScore:0},{darts:0,totalScore:0}],dayStats:[{darts:0,totalScore:0,tons:0,highScore:0},{darts:0,totalScore:0,tons:0,highScore:0}],
+      clockRound:20,clockThrown:[false,false],clockLog:{},dartzeeGrid:null,dartzeePending:[],finishRound:1,finishThrown:[false,false],finishTarget:null,finishLog:{},bob27Round:1,bob27Thrown:[false,false],bob27Log:{},tttGrid:null};
+ document.getElementById('twNext').style.display = '';
+ document.getElementById('rwNext').style.display = '';
  hideAll();
  renderAll();
  openPlayerCountOverlay();
@@ -661,15 +882,74 @@ function openPlayerCountOverlay() {
 
 function choosePlayerCount(n) {
  document.getElementById('playerCountOverlay').classList.remove('show');
- if (n === 1) {
+ P.cpuEnabled = (n === 1);
+ openVariantOverlay();
+}
+
+function openVariantOverlay() {
+ document.getElementById('gameVariantOverlay').classList.add('show');
+}
+
+function chooseVariant(v) {
+ matchVariant = v;
+ // Reset section visibility helpers
+ const sections = { keypadSection:'none', clockSection:'none', dartzeeSection:'none', finishSection:'none', bob27Section:'none', tttSection:'none' };
+ const legsUI = (v===501||v===301);
+ document.getElementById('p1pipRow').style.display = legsUI ? 'flex' : 'none';
+ document.getElementById('p2pipRow').style.display = legsUI ? 'flex' : 'none';
+ document.getElementById('p1sr').style.display = legsUI ? 'flex' : 'none';
+ document.getElementById('p2sr').style.display = legsUI ? 'flex' : 'none';
+ document.getElementById('coachBox').style.display = legsUI ? 'flex' : 'none';
+
+ if (v === 'clock') {
+   G.scores = [0, 0];
+   G.clockRound = 20;
+   G.clockThrown = [false, false];
+   document.getElementById('hdrTitle').textContent = '🎯 VAN 20 NAAR 1';
+   sections.clockSection = 'flex';
+ } else if (v === 'dartzee') {
+   G.dartzeeGrid = [freshDartzeeGrid(), freshDartzeeGrid()];
+   G.dartzeePending = [];
+   G.dartzeeMode = null;
+   document.getElementById('hdrTitle').textContent = '🎯 DARTZEE';
+   sections.dartzeeSection = 'flex';
+ } else if (v === 'finish') {
+   G.scores = [0, 0];
+   G.finishRound = 1;
+   G.finishThrown = [false, false];
+   G.finishTarget = null;
+   G.finishLog = {};
+   document.getElementById('hdrTitle').textContent = '🎯 UITGOOIEN';
+   sections.finishSection = 'flex';
+ } else if (v === 'bob27') {
+   G.scores = [27, 27];
+   G.bob27Round = 1;
+   G.bob27Thrown = [false, false];
+   G.bob27Log = {};
+   document.getElementById('hdrTitle').textContent = "🎯 BOB'S 27";
+   sections.bob27Section = 'flex';
+ } else if (v === 'ttt') {
+   G.tttGrid = freshTttGrid();
+   document.getElementById('hdrTitle').textContent = '🎯 TIC-TAC-TOE';
+   sections.tttSection = 'flex';
+ } else {
+   G.scores = [v, v];
+   document.getElementById('hdrTitle').textContent = '🎯 ' + v + ' DARTS';
+   sections.keypadSection = 'flex';
+ }
+ Object.keys(sections).forEach(id=>{
+   const el = document.getElementById(id);
+   el.style.display = sections[id];
+   if (sections[id]==='flex') el.style.flexDirection = 'column';
+ });
+
+ document.getElementById('gameVariantOverlay').classList.remove('show');
+ if (P.cpuEnabled) {
    const el=document.getElementById('cpuSetupAvgInput');
    el.value = P.cpuAvg;
    document.getElementById('cpuSetupOverlay').classList.add('show');
  } else {
-   P.cpuEnabled = false;
-   persistCpuSetting();
-   applyNames();
-   openStartsOverlay();
+   openNameEntryOverlay();
  }
 }
 
@@ -679,9 +959,37 @@ function confirmCpuSetup() {
  avg = Math.max(10, Math.min(130, avg));
  P.cpuEnabled = true;
  P.cpuAvg = avg;
- persistCpuSetting();
+ P.name2 = 'Appie';
  document.getElementById('cpuSetupOverlay').classList.remove('show');
+ openNameEntryOverlay();
+}
+
+function openNameEntryOverlay() {
+ document.getElementById('nameEntryInput1').value = '';
+ document.getElementById('nameErr1').textContent = '';
+ document.getElementById('nameEntrySub').textContent = P.cpuEnabled ? 'Je speelt tegen Appie 🤖' : 'Vul beide namen in';
+ document.getElementById('nameField2').style.display = P.cpuEnabled ? 'none' : 'block';
+ document.getElementById('nameEntryInput2').value = '';
+ document.getElementById('nameErr2').textContent = '';
+ document.getElementById('nameEntryOverlay').classList.add('show');
+}
+
+function confirmNameEntry() {
+ const n1 = document.getElementById('nameEntryInput1').value.trim();
+ document.getElementById('nameErr1').textContent = '';
+ if (!n1) { document.getElementById('nameErr1').textContent = 'Vul een naam in'; return; }
+ P.name1 = n1;
+ if (P.cpuEnabled) {
+   P.name2 = 'Appie';
+ } else {
+   const n2 = document.getElementById('nameEntryInput2').value.trim();
+   document.getElementById('nameErr2').textContent = '';
+   if (!n2) { document.getElementById('nameErr2').textContent = 'Vul een naam in'; return; }
+   P.name2 = n2;
+ }
+ persistCpuSetting();
  applyNames();
+ document.getElementById('nameEntryOverlay').classList.remove('show');
  openStartsOverlay();
 }
 
@@ -705,7 +1013,12 @@ function chooseStarter(p) {
  if (G.setStarter === null) G.setStarter = p;
  G.activePlayer = p;
  renderAll();
- maybeTriggerCPU();
+ if (matchVariant === 'clock') { renderClockRound(); maybeTriggerCPUClock(); }
+ else if (matchVariant === 'dartzee') { renderDartzeeAll(); maybeTriggerCPUDartzee(); }
+ else if (matchVariant === 'finish') { renderFinishRound(); maybeTriggerCPUFinish(); }
+ else if (matchVariant === 'bob27') { renderBob27Round(); maybeTriggerCPUBob27(); }
+ else if (matchVariant === 'ttt') { renderTttAll(); maybeTriggerCPUTtt(); }
+ else { maybeTriggerCPU(); }
 }
 
 // ── KEYPAD ─────────────────────────────────────────────────────────────────
@@ -741,6 +1054,10 @@ function saveUndo() {
    legsWon:[...G.legsWon],
    p1last:document.getElementById('p1l').textContent,
    p2last:document.getElementById('p2l').textContent,
+   stats:G.stats.map(s=>({...s})),
+   legStats:G.legStats.map(s=>({...s})),
+   setStats:G.setStats.map(s=>({...s})),
+   dayStats:G.dayStats.map(s=>({...s})),
  });
  if (undoStack.length>10) undoStack.shift();
  const btn=document.getElementById('undoBtn');
@@ -754,12 +1071,16 @@ function undoLast() {
  G.activePlayer=snap.activePlayer;
  G.throws=snap.throws;
  G.legsWon=snap.legsWon;
+ G.stats=snap.stats;
+ G.legStats=snap.legStats;
+ G.setStats=snap.setStats;
+ G.dayStats=snap.dayStats;
  document.getElementById('p1l').textContent=snap.p1last;
  document.getElementById('p2l').textContent=snap.p2last;
  inp='';
  document.getElementById('iv').textContent='—';
  document.getElementById('iv').style.color='var(--green)';
- renderScores(); renderTurn(); renderLegPips();
+ renderScores(); renderTurn(); renderLegPips(); renderStats();
  const el=document.getElementById('hs');
  if(!G.throws.length){el.innerHTML='<span style="font-size:11px;color:#bbb;letter-spacing:1px">— THROW HISTORY —</span>';}
  else{el.innerHTML=G.throws.map(h=>{const cls=h.bust?'bust':(h.p===0?'p1':'p2');return '<span class="hc '+cls+'">'+h.name+': '+(h.bust?'BUST':'+'+h.val)+'</span>';}).join('');}
@@ -885,7 +1206,7 @@ function nextLeg() {
  G.legInSet++;
  const starter=G.legInSet%2===1?G.setStarter:1-G.setStarter;
  G.activePlayer=starter;
- G.scores=[501,501];
+ G.scores=[matchVariant,matchVariant];
  G.throws=[];
  renderAll();
  maybeTriggerCPU();
@@ -895,24 +1216,21 @@ function nextLeg() {
 function onSetWon(p) {
  G.setsWon[p]++;
  G.matchSets.push({setNum:G.setNum,p1legs:G.legsWon[0],p2legs:G.legsWon[1],setWinner:p});
- const name=p===0?P.name1:P.name2;
- const sc=`Thomas ${G.setsWon[0]} – ${G.setsWon[1]} Rick`;
+ const sc=`${P.name1} ${G.setsWon[0]} – ${G.setsWon[1]} ${P.name2}`;
 
  if (p===0) {
-   document.getElementById('twTitle').textContent='THOMAS WINS THE SET!';
+   document.getElementById('twTitle').textContent=`${P.name1.toUpperCase()} WINS THE SET!`;
    document.getElementById('twSub').textContent=`Sets: ${sc}`;
    document.getElementById('twNext').textContent='Next Set';
    document.getElementById('thomasWin').classList.add('show');
    startConfetti();
 
  } else {
-   const m=MUPPET[Math.floor(Math.random()*MUPPET.length)];
-   // booE contains the Muppet SVG — don't overwrite it
-   document.getElementById('booQ').textContent=m.q;
-   document.getElementById('booT').textContent='BOOOO!';
+   document.getElementById('rwTitle').textContent=`${P.name2.toUpperCase()} WINS THE SET!`;
+   document.getElementById('rwSub').textContent=`Sets: ${sc}`;
+   document.getElementById('rwNext').textContent='Next Set';
    document.getElementById('rickWin').classList.add('show');
-   booAnim();
-
+   startConfetti();
  }
 }
 
@@ -930,7 +1248,7 @@ function nextSet() {
  // set starter alternates each set from the first match starter
  G.setStarter=(G.firstSetStarter+(G.setNum-1))%2;
  G.activePlayer=G.setStarter;
- G.scores=[501,501];
+ G.scores=[matchVariant,matchVariant];
  G.throws=[];
  renderAll();
  maybeTriggerCPU();
@@ -974,8 +1292,8 @@ function renderStats() {
  el1.textContent = a1;
  // Highlight higher avg in green
  if (a0 !== '—' && a1 !== '—') {
-   el0.style.color = parseFloat(a0) >= parseFloat(a1) ? '#00875a' : '#1a1a1a';
-   el1.style.color = parseFloat(a1) >= parseFloat(a0) ? '#00875a' : '#1a1a1a';
+   el0.style.color = parseFloat(a0) >= parseFloat(a1) ? '#34C759' : '#1a1a1a';
+   el1.style.color = parseFloat(a1) >= parseFloat(a0) ? '#34C759' : '#1a1a1a';
  } else {
    el0.style.color = '#1a1a1a'; el1.style.color = '#1a1a1a';
  }
@@ -986,10 +1304,11 @@ function renderStats() {
  document.getElementById('p2tons').textContent = s1.tons || 0;
 }
 function renderScores() {
+ if (matchVariant === 'dartzee' || matchVariant === 'finish' || matchVariant === 'ttt') return;
  for (let i=0;i<2;i++) {
    const el=document.getElementById(i===0?'p1s':'p2s');
    el.textContent=G.scores[i];
-   el.className='sbig'+(G.scores[i]<=40&&G.scores[i]>0?' danger':'');
+   el.className='sbig'+((matchVariant!=='clock'&&matchVariant!=='bob27')&&G.scores[i]<=40&&G.scores[i]>0?' danger':'');
  }
 }
 function renderTurn() {
@@ -1015,6 +1334,48 @@ function renderSetPips() {
  }
 }
 function renderStatus() {
+ if (matchVariant === 'clock') {
+   document.getElementById('sSet').textContent = G.clockRound === 'BULL' ? 'BULL ROUND' : `RONDE ${G.clockRound}`;
+   document.getElementById('sLeg').style.display = 'none';
+   document.querySelectorAll('.s-sep')[0].style.display = 'none';
+   const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' aan de beurt':'—';
+   document.getElementById('sStarter').textContent=s;
+   return;
+ }
+ if (matchVariant === 'dartzee') {
+   document.getElementById('sSet').textContent = 'DARTZEE';
+   document.getElementById('sLeg').style.display = 'none';
+   document.querySelectorAll('.s-sep')[0].style.display = 'none';
+   const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' aan de beurt':'—';
+   document.getElementById('sStarter').textContent=s;
+   return;
+ }
+ if (matchVariant === 'finish') {
+   document.getElementById('sSet').textContent = `RONDE ${G.finishRound}/20`;
+   document.getElementById('sLeg').style.display = 'none';
+   document.querySelectorAll('.s-sep')[0].style.display = 'none';
+   const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' aan de beurt':'—';
+   document.getElementById('sStarter').textContent=s;
+   return;
+ }
+ if (matchVariant === 'bob27') {
+   document.getElementById('sSet').textContent = `RONDE ${G.bob27Round}/20`;
+   document.getElementById('sLeg').style.display = 'none';
+   document.querySelectorAll('.s-sep')[0].style.display = 'none';
+   const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' aan de beurt':'—';
+   document.getElementById('sStarter').textContent=s;
+   return;
+ }
+ if (matchVariant === 'ttt') {
+   document.getElementById('sSet').textContent = 'TIC-TAC-TOE';
+   document.getElementById('sLeg').style.display = 'none';
+   document.querySelectorAll('.s-sep')[0].style.display = 'none';
+   const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' aan de beurt':'—';
+   document.getElementById('sStarter').textContent=s;
+   return;
+ }
+ document.getElementById('sLeg').style.display = '';
+ document.querySelectorAll('.s-sep')[0].style.display = '';
  document.getElementById('sSet').textContent=`SET ${G.setNum}`;
  document.getElementById('sLeg').textContent=`LEG ${G.legInSet}`;
  const s=G.activePlayer!==null?(G.activePlayer===0?P.name1:P.name2)+' throws first':'— throws first';
@@ -1042,37 +1403,63 @@ async function showHistory() {
    sets.forEach(s=>{
      const cls=s.setWinner===0?'tw':s.setWinner===1?'rw':'';
      const res=s.p1legs+' – '+s.p2legs;
-     const who=s.setWinner===0?'🏆 Thomas':s.setWinner===1?'Rick 🎭':s.inProgress?'⏳':'';
+     const who=s.setWinner===0?'🏆 '+P.name1:s.setWinner===1?'🏆 '+P.name2:s.inProgress?'⏳':'';
      html+=`<div class="srow ${cls}"><span class="srow-num">Set ${s.setNum}</span><span class="srow-res">${res}</span><span class="srow-who">${who}</span></div>`;
    });
-   if (G.setsWon[0]||G.setsWon[1]) html+=`<div class="mtotal">Thomas ${G.setsWon[0]} — Rick ${G.setsWon[1]}</div>`;
+   if (G.setsWon[0]||G.setsWon[1]) html+=`<div class="mtotal">${P.name1} ${G.setsWon[0]} — ${P.name2} ${G.setsWon[1]}</div>`;
    // Current match stats
    const s0=G.stats[0], s1=G.stats[1];
    const avg0=s0.darts>0?(s0.totalScore/s0.darts*3).toFixed(1):'—';
    const avg1=s1.darts>0?(s1.totalScore/s1.darts*3).toFixed(1):'—';
    html+=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid #2a2a2a;">
-     <div style="font-size:11px;color:#555;">Thomas avg: <span style="color:#aaa">${avg0}</span> · High: <span style="color:#aaa">${s0.highScore||'—'}</span> · 100+: <span style="color:#aaa">${s0.tons}</span>${s0.max180>0?' · 180s: <span style="color:var(--gold)">'+s0.max180+'</span>':''}</div>
-     <div style="font-size:11px;color:#555;text-align:right;">Rick avg: <span style="color:#aaa">${avg1}</span> · High: <span style="color:#aaa">${s1.highScore||'—'}</span> · 100+: <span style="color:#aaa">${s1.tons}</span>${s1.max180>0?' · 180s: <span style="color:var(--gold)">'+s1.max180+'</span>':''}</div>
+     <div style="font-size:11px;color:#555;">${P.name1} avg: <span style="color:#aaa">${avg0}</span> · High: <span style="color:#aaa">${s0.highScore||'—'}</span> · 100+: <span style="color:#aaa">${s0.tons}</span>${s0.max180>0?' · 180s: <span style="color:var(--gold)">'+s0.max180+'</span>':''}</div>
+     <div style="font-size:11px;color:#555;text-align:right;">${P.name2} avg: <span style="color:#aaa">${avg1}</span> · High: <span style="color:#aaa">${s1.highScore||'—'}</span> · 100+: <span style="color:#aaa">${s1.tons}</span>${s1.max180>0?' · 180s: <span style="color:var(--gold)">'+s1.max180+'</span>':''}</div>
    </div>`;
    html+=`</div>`;
  }
 
  // Past matches
+ const modeLabels = { 'clock':'Van 20 naar 1', 'dartzee':'Dartzee', 'finish':'Uitgooien', 'bob27':"Bob's 27", 'ttt':'Tic-Tac-Toe' };
  if (pastMatches.length) {
    pastMatches.forEach((m,i)=>{
-     const winCls = m.winner===P.name1?'tw':'rw';
+     const mp1=m.p1Name||P.name1, mp2=m.p2Name||P.name2;
+     const mode = m.mode || 501;
+     if (mode==='ttt') {
+       const tie = m.winner===null;
+       const p1Won = !tie && m.winner===mp1;
+       html+=`<div class="mcard">
+         <div class="mcard-title">${m.date} · ${m.time} · Tic-Tac-Toe</div>
+         <div class="mtotal ${tie?'':(p1Won?'tw':'rw')}" style="color:${tie?'var(--gold)':(p1Won?'var(--green)':'#c8a0e0')}">${tie?'Gelijkspel':m.winner+' wint'}</div>
+       </div>`;
+       return;
+     }
+     if (mode==='clock' || mode==='dartzee' || mode==='finish' || mode==='bob27') {
+       const tie = m.winner===null;
+       const p1Won = !tie && m.winner===mp1;
+       const winCls = tie ? '' : (p1Won?'tw':'rw');
+       const scoreLabel = mode==='dartzee' ? `${m.score1}/62 – ${m.score2}/62` :
+                           mode==='finish' ? `${m.score1}/20 – ${m.score2}/20` :
+                           `${m.score1} – ${m.score2}`;
+       html+=`<div class="mcard">
+         <div class="mcard-title">${m.date} · ${m.time} · ${modeLabels[mode]}</div>
+         <div class="srow"><span class="srow-num">${mp1}</span><span class="srow-res">${scoreLabel}</span><span class="srow-who">${mp2}</span></div>
+         <div class="mtotal ${winCls}" style="color:${tie?'var(--gold)':(p1Won?'var(--green)':'#c8a0e0')}">${tie?'Gelijkspel':m.winner+' wint'}</div>
+       </div>`;
+       return;
+     }
+     const winCls = m.winner===mp1?'tw':'rw';
      html+=`<div class="mcard">
-       <div class="mcard-title">${m.date} · ${m.time}</div>`;
+       <div class="mcard-title">${m.date} · ${m.time} · ${mode}</div>`;
      m.sets.forEach(s=>{
        const cls=s.setWinner===0?'tw':s.setWinner===1?'rw':'';
-       html+=`<div class="srow ${cls}"><span class="srow-num">Set ${s.setNum}</span><span class="srow-res">${s.p1legs} – ${s.p2legs}</span><span class="srow-who">${s.setWinner===0?'🏆 Thomas':'Rick 🎭'}</span></div>`;
+       html+=`<div class="srow ${cls}"><span class="srow-num">Set ${s.setNum}</span><span class="srow-res">${s.p1legs} – ${s.p2legs}</span><span class="srow-who">${s.setWinner===0?'🏆 '+mp1:'🏆 '+mp2}</span></div>`;
      });
-     html+=`<div class="mtotal ${winCls}" style="color:${m.winner===P.name1?'var(--green)':'#c8a0e0'}">${m.winner} won · ${m.setsWon[0]}–${m.setsWon[1]}</div>`;
+     html+=`<div class="mtotal ${winCls}" style="color:${m.winner===mp1?'var(--green)':'#c8a0e0'}">${m.winner} won · ${m.setsWon[0]}–${m.setsWon[1]}</div>`;
      if (m.stats) {
        const s0=m.stats[0],s1=m.stats[1];
        const a0=s0.darts>0?(s0.totalScore/s0.darts*3).toFixed(1):'—';
        const a1=s1.darts>0?(s1.totalScore/s1.darts*3).toFixed(1):'—';
-       html+=`<div style="font-size:11px;color:#444;margin-top:6px;">Thomas avg ${a0} · high ${s0.highScore||'—'} &nbsp;|&nbsp; Rick avg ${a1} · high ${s1.highScore||'—'}</div>`;
+       html+=`<div style="font-size:11px;color:#444;margin-top:6px;">${mp1} avg ${a0} · high ${s0.highScore||'—'} &nbsp;|&nbsp; ${mp2} avg ${a1} · high ${s1.highScore||'—'}</div>`;
      }
      html+=`</div>`;
    });
@@ -1196,9 +1583,9 @@ function switchStatTab(tab) {
  ['leg','day'].forEach(t => {
    const btn = document.getElementById('tab-'+t);
    if (btn) {
-     btn.style.color = t===tab ? '#00875a' : '#888';
-     btn.style.borderBottom = t===tab ? '2px solid #00875a' : '2px solid transparent';
-     btn.style.background = t===tab ? '#f0f0f0' : 'transparent';
+     btn.style.color = t===tab ? '#1C1C1E' : '#8E8E93';
+     btn.style.background = t===tab ? '#fff' : 'transparent';
+     btn.style.boxShadow = t===tab ? '0 1px 2px rgba(0,0,0,.08)' : 'none';
    }
  });
  renderStats();
@@ -1222,6 +1609,7 @@ function recordBust() {
  renderStats();
  G.activePlayer = G.activePlayer===0 ? 1 : 0;
  renderTurn();
+ maybeTriggerCPU();
 }
 
 // ── BUST DISPLAY ────────────────────────────────────────────────────────────
@@ -1290,7 +1678,7 @@ function show180() {
  // "ONE HUNDRED AND EIGHTY" label
  const label = document.createElement('div');
  label.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;margin-top:200px;pointer-events:none;z-index:90;';
- label.innerHTML = '<div style="font-family:Bebas Neue,sans-serif;font-size:32px;letter-spacing:4px;color:#ffd740;opacity:0;animation:score-pop 1.6s ease forwards;text-shadow:0 0 20px rgba(255,215,64,0.8)">ONE HUNDRED AND EIGHTY!</div>';
+ label.innerHTML = '<div style="font-family:ui-rounded,-apple-system,BlinkMacSystemFont,sans-serif;font-weight:700;font-size:32px;letter-spacing:0.5px;color:#ffd740;opacity:0;animation:score-pop 1.6s ease forwards;text-shadow:0 0 20px rgba(255,215,64,0.8)">ONE HUNDRED AND EIGHTY!</div>';
  document.body.appendChild(label);
  setTimeout(() => { flash.innerHTML = ''; label.remove(); }, 1700);
 
@@ -1433,14 +1821,9 @@ function stopConfetti(){
  c.style.display='none';
  c.getContext('2d').clearRect(0,0,c.width,c.height);
 }
-function booAnim(){
- const msgs=['BOOOO!','NO! NO!','DREADFUL!','WE HATE IT!','BOOOO!'];
- let i=0;
- const iv=setInterval(()=>{i++;if(i<msgs.length)document.getElementById('booT').textContent=msgs[i];else clearInterval(iv);},600);
-}
 
 function hideAll(){
- ['thomasWin','rickWin','legBanner','startsOverlay','playerCountOverlay','cpuSetupOverlay'].forEach(id=>document.getElementById(id).classList.remove('show'));
+ ['thomasWin','rickWin','legBanner','startsOverlay','playerCountOverlay','gameVariantOverlay','cpuSetupOverlay','nameEntryOverlay'].forEach(id=>document.getElementById(id).classList.remove('show'));
 }
 
 
@@ -1449,7 +1832,7 @@ const CPU_INDEX = 1; // player 0 is always the human in single-player mode
 let cpuThinking = false;
 
 function anyOverlayOpen() {
- const ids=['startsOverlay','legBanner','thomasWin','rickWin','histModal','settingsOverlay','confirmBg','playerCountOverlay','cpuSetupOverlay'];
+ const ids=['startsOverlay','legBanner','thomasWin','rickWin','histModal','settingsOverlay','confirmBg','playerCountOverlay','gameVariantOverlay','cpuSetupOverlay','nameEntryOverlay'];
  return ids.some(id=>document.getElementById(id).classList.contains('show'));
 }
 
@@ -1495,11 +1878,16 @@ function generateNormalVisitScore(avg) {
  return v;
 }
 
-// How likely the CPU is to actually land a checkout this visit
+// How likely the CPU is to actually land a checkout this visit — tiered by
+// difficulty of the finish and scaled with skill (avg score per 3 darts)
 function checkoutSuccessProbability(remaining, avg) {
- let base = Math.max(0.04, Math.min(0.9, avg/130));
- let difficulty = remaining<=40 ? 1 : remaining<=100 ? 0.8 : 0.55;
- return Math.max(0.03, Math.min(0.92, base*difficulty));
+ const skill = Math.max(0, Math.min(1, (avg - 20) / 100)); // ~0 at 20 avg, ~1 at 120 avg
+ let difficulty;
+ if (remaining <= 40) difficulty = 0.55;        // simple single/double finishes
+ else if (remaining <= 60) difficulty = 0.32;
+ else if (remaining <= 100) difficulty = 0.16;
+ else difficulty = 0.07;                        // 101-170: big finishes, rare even for pros
+ return Math.max(0.01, Math.min(0.75, skill*difficulty));
 }
 
 // Decides what the CPU scores this visit, and whether it's a genuine finish attempt
@@ -1528,12 +1916,12 @@ function generateCPUVisit(remaining, avg) {
 
 // Break a visit total into 3 plausible per-dart labels (purely for the reveal animation)
 function labelForDartValue(v) {
- if (v===0) return '–';
- if (v===50) return 'BULL';
+ if (v===0) return 'Mis';
+ if (v===50) return 'Bull';
  if (v===25) return '25';
  if (v%3===0 && v/3<=20 && v/3>=1) return 'T'+(v/3);
  if (v%2===0 && v/2<=20 && v/2>=1) return 'D'+(v/2);
- if (v<=20) return 'S'+v;
+ if (v<=20) return String(v);
  return v+'';
 }
 function decomposeDarts(total) {
@@ -1550,23 +1938,787 @@ function simulateCPUTurn() {
  const visit = generateCPUVisit(remaining, P.cpuAvg);
  const lastEl = document.getElementById('p2l');
  const darts = visit.darts.slice(0,3);
+ const label = darts.join(', ') + ' → ' + visit.value;
  let i = 0;
 
  function revealNext() {
    if (i < darts.length) {
-     lastEl.textContent = 'Gooit: ' + darts.slice(0,i+1).join('  ·  ');
+     lastEl.textContent = 'Gooit: ' + darts.slice(0,i+1).join(', ');
      i++;
      setTimeout(revealNext, 480);
    } else {
      setTimeout(() => {
        inp = String(visit.value);
        sub();
+       const wasBust = lastEl.textContent.indexOf('Bust') === 0;
+       lastEl.textContent = wasBust ? (label + ' — BUST') : label;
        cpuThinking = false;
        setKeypadEnabled(true);
      }, 350);
    }
  }
  revealNext();
+}
+
+// ── CLOCK MODE (Van 20 naar 1) ───────────────────────────────────────────────
+// Rules: 21 rounds total — target 20 down to 1, then a final BULL round.
+// Each turn = 3 darts. Single=1pt, Double=2pt, Triple=3pt. Hitting at least
+// one of each (single+double+triple) in the same visit doubles that visit's
+// total. Bull round: outer bull=2pt, bullseye=5pt (no doubling bonus there).
+// Highest cumulative score after the bull round wins.
+
+function clockCounts() {
+ if (G.clockRound === 'BULL') {
+   return { ob: parseInt(document.getElementById('clockOB').textContent),
+            bull: parseInt(document.getElementById('clockBull').textContent),
+            miss: parseInt(document.getElementById('clockBullMiss').textContent) };
+ }
+ return { s: parseInt(document.getElementById('clockS').textContent),
+          d: parseInt(document.getElementById('clockD').textContent),
+          t: parseInt(document.getElementById('clockT').textContent),
+          miss: parseInt(document.getElementById('clockMiss').textContent) };
+}
+
+function clockTotalDarts(c) {
+ if (G.clockRound === 'BULL') return c.ob + c.bull + c.miss;
+ return c.s + c.d + c.t + c.miss;
+}
+
+function clockPoints(c) {
+ if (G.clockRound === 'BULL') return c.ob*2 + c.bull*5;
+ let pts = c.s*1 + c.d*2 + c.t*3;
+ if (c.s>=1 && c.d>=1 && c.t>=1) pts *= 2; // full-house bonus
+ return pts;
+}
+
+function clockStep(type, delta) {
+ const isBull = G.clockRound === 'BULL';
+ const idsNormal = { s:'clockS', d:'clockD', t:'clockT', miss:'clockMiss' };
+ const idsBull = { ob:'clockOB', bull:'clockBull', miss:'clockBullMiss' };
+ const ids = isBull ? idsBull : idsNormal;
+ const el = document.getElementById(ids[type]);
+ let val = parseInt(el.textContent) + delta;
+ if (val < 0) val = 0;
+ const c = clockCounts();
+ c[type] = val;
+ if (clockTotalDarts(c) > 3) return; // can't exceed 3 darts per visit
+ el.textContent = val;
+ document.getElementById('clockErr').textContent = '';
+ updateClockPreview();
+}
+
+function updateClockPreview() {
+ const c = clockCounts();
+ document.getElementById('clockPreview').textContent = clockPoints(c) + ' pt';
+}
+
+function clockRoundLabel(r) { return r==='BULL' ? 'BULL' : String(r); }
+
+function renderClockRoundsList() {
+ const wrap = document.getElementById('clockRoundsList');
+ const rounds = [];
+ for (let i=20;i>=1;i--) rounds.push(i);
+ rounds.push('BULL');
+ wrap.innerHTML = rounds.map(r=>{
+   const isActive = r === G.clockRound;
+   const log = G.clockLog[r] || [];
+   const resultText = log.map(e=>`${e.name} ${e.pts}`).join(' · ');
+   const cls = isActive ? 'crr active' : (log.length ? 'crr done' : 'crr');
+   return `<div class="${cls}" id="crr-${r}"><span class="crr-num">${clockRoundLabel(r)}</span><span class="crr-result">${resultText}</span></div>`;
+ }).join('');
+ const activeEl = document.getElementById('crr-'+G.clockRound);
+ if (activeEl) activeEl.scrollIntoView({block:'center'});
+}
+
+function renderClockRound() {
+ const isBull = G.clockRound === 'BULL';
+ document.getElementById('clockRoundLbl').textContent = isBull ? 'Doel: BULL' : 'Doel: ' + G.clockRound;
+ document.getElementById('clockNumberSteppers').style.display = isBull ? 'none' : 'block';
+ document.getElementById('clockBullSteppers').style.display = isBull ? 'block' : 'none';
+ ['clockS','clockD','clockT','clockMiss','clockOB','clockBull','clockBullMiss'].forEach(id=>document.getElementById(id).textContent='0');
+ document.getElementById('clockErr').textContent = '';
+ updateClockPreview();
+ renderClockRoundsList();
+ renderStatus();
+}
+
+function applyClockVisit(p, c) {
+ const pts = clockPoints(c);
+ G.scores[p] += pts;
+ const name = p===0 ? P.name1 : P.name2;
+ const label = G.clockRound === 'BULL'
+   ? `${c.ob}× buiten-bull, ${c.bull}× bullseye, ${c.miss}× mis → ${pts}`
+   : `${c.s}× enkel, ${c.d}× dubbel, ${c.t}× trippel, ${c.miss}× mis → ${pts}${(c.s>=1&&c.d>=1&&c.t>=1)?' (bonus!)':''}`;
+ document.getElementById(p===0?'p1l':'p2l').textContent = label;
+ pushThrow(name, pts, false, p);
+ renderScores();
+
+ if (!G.clockLog[G.clockRound]) G.clockLog[G.clockRound] = [];
+ G.clockLog[G.clockRound].push({name, pts});
+
+ G.clockThrown[p] = true;
+ if (G.clockThrown[0] && G.clockThrown[1]) {
+   G.clockThrown = [false, false];
+   if (G.clockRound === 'BULL') { renderClockRoundsList(); finishClockMatch(); return; }
+   G.clockRound = (G.clockRound === 1) ? 'BULL' : G.clockRound - 1;
+ }
+ G.activePlayer = G.activePlayer===0 ? 1 : 0;
+ renderTurn();
+ renderClockRound();
+ maybeTriggerCPUClock();
+}
+
+function submitClockVisit() {
+ if (G.activePlayer===null) return;
+ const c = clockCounts();
+ const total = clockTotalDarts(c);
+ if (total !== 3) {
+   document.getElementById('clockErr').textContent = total > 3 ? 'Max 3 pijlen per beurt' : `Nog ${3-total} pijl(en) invullen (of Mis)`;
+   return;
+ }
+ applyClockVisit(G.activePlayer, c);
+}
+
+function finishClockMatch() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ saveClockMatchToHistory();
+ if (p1 === p2) {
+   document.getElementById('twTitle').textContent = 'GELIJKSPEL!';
+   document.getElementById('twSub').textContent = `${P.name1} ${p1} — ${p2} ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+   return;
+ }
+ const winner = p1 > p2 ? 0 : 1;
+ if (winner === 0) {
+   document.getElementById('twTitle').textContent = `${P.name1.toUpperCase()} WINT!`;
+   document.getElementById('twSub').textContent = `${p1} — ${p2} ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+ } else {
+   document.getElementById('rwTitle').textContent = `${P.name2.toUpperCase()} WINT!`;
+   document.getElementById('rwSub').textContent = `${p2} — ${p1} ${P.name1}`;
+   document.getElementById('rwNext').style.display = 'none';
+   document.getElementById('rickWin').classList.add('show');
+   startConfetti();
+ }
+}
+
+function maybeTriggerCPUClock() {
+ if (!P.cpuEnabled) return;
+ if (matchVariant !== 'clock') return;
+ if (cpuThinking) return;
+ if (G.activePlayer !== CPU_INDEX) return;
+ if (anyOverlayOpen()) return;
+ cpuThinking = true;
+ setTimeout(simulateCPUClockVisit, 650);
+}
+
+// Simulate 3 independent darts for the CPU, weighted by skill (P.cpuAvg)
+function simulateCPUClockVisit() {
+ const skill = Math.max(0, Math.min(1, (P.cpuAvg - 20) / 100));
+ const isBull = G.clockRound === 'BULL';
+ const c = isBull ? {ob:0, bull:0, miss:0} : {s:0, d:0, t:0, miss:0};
+ for (let i=0; i<3; i++) {
+   const hitChance = 0.35 + 0.5*skill;
+   if (Math.random() > hitChance) { c.miss++; continue; } // missed the target entirely
+   if (isBull) {
+     const bullChance = 0.15 + 0.35*skill;
+     if (Math.random() < bullChance) c.bull++; else c.ob++;
+   } else {
+     const tripleChance = 0.15 + 0.35*skill;
+     const doubleChance = 0.15 + 0.30*skill;
+     const roll = Math.random();
+     if (roll < tripleChance) c.t++;
+     else if (roll < tripleChance+doubleChance) c.d++;
+     else c.s++;
+   }
+ }
+ setTimeout(() => {
+   applyClockVisit(CPU_INDEX, c);
+   cpuThinking = false;
+ }, 400);
+}
+
+// ── DARTZEE ───────────────────────────────────────────────────────────────
+// Board: 20 numbers × {single, double, triple} = 60 fields, plus bull and
+// bullseye = 62 fields total. Each turn = 3 darts, each dart hits exactly one
+// specific field (or misses). First player to tick off all 62 fields wins.
+
+function freshDartzeeGrid() {
+ const g = { bull:false, bullseye:false };
+ for (let n=1;n<=20;n++) g[n] = { s:false, d:false, t:false };
+ return g;
+}
+
+function dartzeeHitCount(grid) {
+ let n = grid.bull ? 1 : 0;
+ n += grid.bullseye ? 1 : 0;
+ for (let i=1;i<=20;i++) { if (grid[i].s) n++; if (grid[i].d) n++; if (grid[i].t) n++; }
+ return n;
+}
+
+function logDartzeeSpecial(type) {
+ if (G.dartzeePending.length >= 3) return;
+ G.dartzeePending.push({type});
+ renderDartzeePending();
+ renderDartzeeChecklist();
+}
+
+function logDartzeeField(type, num) {
+ if (G.dartzeePending.length >= 3) return;
+ G.dartzeePending.push(num!==undefined ? {type, num} : {type});
+ renderDartzeePending();
+ renderDartzeeChecklist();
+}
+
+function undoDartzeeDart() {
+ G.dartzeePending.pop();
+ renderDartzeePending();
+ renderDartzeeChecklist();
+}
+
+function dartzeeDartLabel(e) {
+ if (e.type==='bull') return 'Bull';
+ if (e.type==='bullseye') return 'Bullseye';
+ if (e.type==='miss') return 'Mis';
+ const t = e.type==='s'?'Single':e.type==='d'?'Dubbel':'Trippel';
+ return t+' '+e.num;
+}
+
+function renderDartzeePending() {
+ const slots = [0,1,2].map(i => G.dartzeePending[i] ? dartzeeDartLabel(G.dartzeePending[i]) : '—');
+ document.getElementById('dzPending').textContent = slots.join(' · ');
+}
+
+function dartzeeIsPending(pIdx, type, num) {
+ if (pIdx !== G.activePlayer) return false;
+ return G.dartzeePending.some(e => e.type===type && e.num===num);
+}
+
+function dartzeeCell(type, num, hit, interactive, pIdx, label) {
+ const pending = dartzeeIsPending(pIdx, type, num);
+ const cls = 'dz-dot' + (pending ? ' pending' : (hit ? ' hit' : ''));
+ const onclick = interactive ? `onclick="logDartzeeField('${type}'${num!==undefined?','+num:''})"` : 'disabled';
+ const content = pending ? label : (hit ? '✓' : label);
+ return `<button class="${cls}" ${onclick}>${content}</button>`;
+}
+
+function dartzeeGridHtml(grid, interactive, pIdx) {
+ let html = `<div class="dz-row"><span class="dz-row-num">B</span>
+   ${dartzeeCell('bull', undefined, grid.bull, interactive, pIdx, 'Bull')}
+   ${dartzeeCell('bullseye', undefined, grid.bullseye, interactive, pIdx, 'B.eye')}</div>`;
+ for (let n=20;n>=1;n--) {
+   const f = grid[n];
+   html += `<div class="dz-row"><span class="dz-row-num">${n}</span>
+     ${dartzeeCell('s', n, f.s, interactive, pIdx, 'E'+n)}
+     ${dartzeeCell('d', n, f.d, interactive, pIdx, 'D'+n)}
+     ${dartzeeCell('t', n, f.t, interactive, pIdx, 'T'+n)}</div>`;
+ }
+ return html;
+}
+
+function renderDartzeeChecklist() {
+ const p = G.activePlayer;
+ if (p === null) return;
+ document.getElementById('dzActiveLbl').textContent = 'Beurt van ' + (p===0?P.name1:P.name2);
+
+ const hdr1 = document.getElementById('dzChecklistHdr1');
+ const hdr2 = document.getElementById('dzChecklistHdr2');
+ hdr1.textContent = `${P.name1} — ${dartzeeHitCount(G.dartzeeGrid[0])}/62`;
+ hdr2.textContent = `${P.name2} — ${dartzeeHitCount(G.dartzeeGrid[1])}/62`;
+ hdr1.classList.toggle('active', p===0);
+ hdr2.classList.toggle('active', p===1);
+
+ document.getElementById('dzChecklist1').innerHTML = dartzeeGridHtml(G.dartzeeGrid[0], p===0, 0);
+ document.getElementById('dzChecklist2').innerHTML = dartzeeGridHtml(G.dartzeeGrid[1], p===1, 1);
+ document.getElementById('dzChecklistWrap1').classList.toggle('dz-grid-disabled', p!==0);
+ document.getElementById('dzChecklistWrap2').classList.toggle('dz-grid-disabled', p!==1);
+}
+
+function renderDartzeeCounts() {
+ document.getElementById('p1s').textContent = dartzeeHitCount(G.dartzeeGrid[0]) + '/62';
+ document.getElementById('p2s').textContent = dartzeeHitCount(G.dartzeeGrid[1]) + '/62';
+ document.getElementById('p1s').className = 'sbig';
+ document.getElementById('p2s').className = 'sbig';
+}
+
+function renderDartzeeAll() {
+ G.dartzeePending = [];
+ renderDartzeePending();
+ renderDartzeeCounts();
+ renderDartzeeChecklist();
+ renderStatus();
+}
+
+function applyDartzeeField(grid, e) {
+ if (e.type==='bull') { const isNew=!grid.bull; grid.bull=true; return isNew; }
+ if (e.type==='bullseye') { const isNew=!grid.bullseye; grid.bullseye=true; return isNew; }
+ if (e.type==='miss') return false;
+ const isNew = !grid[e.num][e.type];
+ grid[e.num][e.type] = true;
+ return isNew;
+}
+
+function confirmDartzeeTurn() {
+ const p = G.activePlayer;
+ const grid = G.dartzeeGrid[p];
+ const name = p===0 ? P.name1 : P.name2;
+ let newHits = 0;
+ G.dartzeePending.forEach(e => { if (applyDartzeeField(grid, e)) newHits++; });
+ const missed = 3 - G.dartzeePending.length;
+ const parts = G.dartzeePending.map(dartzeeDartLabel);
+ if (missed > 0) parts.push(missed + '× mis');
+ const label = (parts.length ? parts.join(', ') : 'Alles mis') + ` → ${newHits} nieuw`;
+ document.getElementById(p===0?'p1l':'p2l').textContent = label;
+ pushThrow(name, newHits, false, p);
+
+ const total = dartzeeHitCount(grid);
+ if (total >= 62) { renderDartzeeCounts(); finishDartzeeMatch(p); return; }
+
+ G.activePlayer = p===0 ? 1 : 0;
+ renderTurn();
+ renderDartzeeAll();
+ maybeTriggerCPUDartzee();
+}
+
+function finishDartzeeMatch(winner) {
+ saveDartzeeMatchToHistory(winner);
+ if (winner === 0) {
+   document.getElementById('twTitle').textContent = `${P.name1.toUpperCase()} WINT!`;
+   document.getElementById('twSub').textContent = 'Alle 62 vlakjes geraakt!';
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+ } else {
+   document.getElementById('rwTitle').textContent = `${P.name2.toUpperCase()} WINT!`;
+   document.getElementById('rwSub').textContent = 'Alle 62 vlakjes geraakt!';
+   document.getElementById('rwNext').style.display = 'none';
+   document.getElementById('rickWin').classList.add('show');
+   startConfetti();
+ }
+}
+
+function maybeTriggerCPUDartzee() {
+ if (!P.cpuEnabled) return;
+ if (matchVariant !== 'dartzee') return;
+ if (cpuThinking) return;
+ if (G.activePlayer !== CPU_INDEX) return;
+ if (anyOverlayOpen()) return;
+ cpuThinking = true;
+ setTimeout(simulateCPUDartzeeVisit, 650);
+}
+
+// CPU picks 3 darts, each aimed at a still-open field, weighted by skill
+function simulateCPUDartzeeVisit() {
+ const skill = Math.max(0, Math.min(1, (P.cpuAvg - 20) / 100));
+ const grid = G.dartzeeGrid[CPU_INDEX];
+ const openFields = [];
+ if (!grid.bull) openFields.push({type:'bull'});
+ if (!grid.bullseye) openFields.push({type:'bullseye'});
+ for (let n=1;n<=20;n++) {
+   if (!grid[n].s) openFields.push({type:'s', num:n});
+   if (!grid[n].d) openFields.push({type:'d', num:n});
+   if (!grid[n].t) openFields.push({type:'t', num:n});
+ }
+ const darts = [];
+ for (let i=0; i<3; i++) {
+   if (!openFields.length) { darts.push({type:'miss'}); continue; }
+   const target = openFields[Math.floor(Math.random()*openFields.length)];
+   const hitChance = 0.3 + 0.55*skill;
+   if (Math.random() > hitChance) { darts.push({type:'miss'}); continue; }
+   darts.push(target);
+ }
+ G.dartzeePending = darts;
+ setTimeout(() => {
+   confirmDartzeeTurn();
+   cpuThinking = false;
+ }, 400);
+}
+
+// ── UITGOOIEN ────────────────────────────────────────────────────────────────
+// 20 rounds. Each round both players get the same random checkout number
+// (under 60) and either land it or don't. 1 point per successful checkout;
+// highest total after 20 rounds wins.
+
+function finishTargetPool() {
+ return Object.keys(CHECKOUTS).map(Number).filter(n => n < 60);
+}
+
+function pickFinishTarget() {
+ const pool = finishTargetPool();
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function renderFinishRound() {
+ if (G.finishTarget === null) G.finishTarget = pickFinishTarget();
+ if (!G.finishLog[G.finishRound]) G.finishLog[G.finishRound] = { target: G.finishTarget, p1: null, p2: null };
+ document.getElementById('fRoundLbl').textContent = `Ronde ${G.finishRound}/20`;
+ const name = G.activePlayer===0 ? P.name1 : P.name2;
+ document.getElementById('fActiveLbl').textContent = 'Beurt van ' + name;
+ document.getElementById('fTarget').textContent = G.finishTarget;
+ document.getElementById('fRoute').textContent = CHECKOUTS[G.finishTarget] || '';
+ document.getElementById('fListHdr').textContent = `${P.name1} ${G.scores[0]} — ${G.scores[1]} ${P.name2} · ronde ${G.finishRound}/20`;
+ renderFinishCounts();
+ renderFinishList();
+ renderStatus();
+}
+
+function renderFinishCounts() {
+ document.getElementById('p1s').textContent = G.scores[0] + '/20';
+ document.getElementById('p2s').textContent = G.scores[1] + '/20';
+ document.getElementById('p1s').className = 'sbig';
+ document.getElementById('p2s').className = 'sbig';
+}
+
+function finishDotHtml(val) {
+ const cls = val===true ? 'hit' : val===false ? 'miss' : '';
+ const label = val===true ? '✓' : val===false ? '✗' : '–';
+ return `<div class="dz-dot ${cls}">${label}</div>`;
+}
+
+function renderFinishList() {
+ const wrap = document.getElementById('fList');
+ let html = '';
+ for (let r=1; r<=20; r++) {
+   const entry = G.finishLog[r];
+   const target = entry ? entry.target : '–';
+   html += `<div class="dz-row" id="frow-${r}">
+     <span class="dz-row-num">${r}</span>
+     <div class="dz-dot">${target}</div>
+     ${entry ? finishDotHtml(entry.p1) : '<div class="dz-dot">–</div>'}
+     ${entry ? finishDotHtml(entry.p2) : '<div class="dz-dot">–</div>'}</div>`;
+ }
+ wrap.innerHTML = html;
+ const activeEl = document.getElementById('frow-'+G.finishRound);
+ if (activeEl) activeEl.scrollIntoView({block:'center'});
+}
+
+function logFinishResult(success) {
+ const p = G.activePlayer;
+ const name = p===0 ? P.name1 : P.name2;
+ if (success) G.scores[p]++;
+ document.getElementById(p===0?'p1l':'p2l').textContent = `${G.finishTarget} → ${success?'gelukt ✓':'gemist ✗'}`;
+ pushThrow(name, success?1:0, false, p);
+ if (!G.finishLog[G.finishRound]) G.finishLog[G.finishRound] = { target: G.finishTarget, p1: null, p2: null };
+ G.finishLog[G.finishRound][p===0?'p1':'p2'] = success;
+
+ G.finishThrown[p] = true;
+ if (G.finishThrown[0] && G.finishThrown[1]) {
+   G.finishThrown = [false, false];
+   G.finishTarget = null;
+   G.finishRound++;
+   if (G.finishRound > 20) { renderFinishCounts(); renderFinishList(); finishFinishMatch(); return; }
+ }
+ G.activePlayer = p===0 ? 1 : 0;
+ renderTurn();
+ renderFinishRound();
+ maybeTriggerCPUFinish();
+}
+
+function finishFinishMatch() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ saveFinishMatchToHistory();
+ if (p1 === p2) {
+   document.getElementById('twTitle').textContent = 'GELIJKSPEL!';
+   document.getElementById('twSub').textContent = `${P.name1} ${p1} — ${p2} ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+   return;
+ }
+ const winner = p1 > p2 ? 0 : 1;
+ if (winner === 0) {
+   document.getElementById('twTitle').textContent = `${P.name1.toUpperCase()} WINT!`;
+   document.getElementById('twSub').textContent = `${p1}/20 — ${p2}/20 ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+ } else {
+   document.getElementById('rwTitle').textContent = `${P.name2.toUpperCase()} WINT!`;
+   document.getElementById('rwSub').textContent = `${p2}/20 — ${p1}/20 ${P.name1}`;
+   document.getElementById('rwNext').style.display = 'none';
+   document.getElementById('rickWin').classList.add('show');
+   startConfetti();
+ }
+}
+
+function maybeTriggerCPUFinish() {
+ if (!P.cpuEnabled) return;
+ if (matchVariant !== 'finish') return;
+ if (cpuThinking) return;
+ if (G.activePlayer !== CPU_INDEX) return;
+ if (anyOverlayOpen()) return;
+ cpuThinking = true;
+ setTimeout(() => {
+   const chance = checkoutSuccessProbability(G.finishTarget, P.cpuAvg);
+   logFinishResult(Math.random() < chance);
+   cpuThinking = false;
+ }, 700);
+}
+
+// ── BOB'S 27 ─────────────────────────────────────────────────────────────────
+// Start at 27 points. 20 rounds, mikken op dubbel 1 t/m dubbel 20 in volgorde.
+// Elke raak dubbel deze beurt telt +2×N; als je hem geen enkele keer raakt met
+// je 3 pijlen, ga je -2×N. Hoogste score na 20 rondes wint (kan negatief zijn).
+
+function bob27Step(delta) {
+ const el = document.getElementById('bHits');
+ let val = parseInt(el.textContent) + delta;
+ if (val < 0) val = 0;
+ if (val > 3) val = 3;
+ el.textContent = val;
+ updateBob27Preview();
+}
+
+function bob27Delta(hits) {
+ const n = G.bob27Round;
+ return hits > 0 ? hits * 2 * n : -2 * n;
+}
+
+function updateBob27Preview() {
+ const hits = parseInt(document.getElementById('bHits').textContent);
+ const delta = bob27Delta(hits);
+ document.getElementById('bPreview').textContent = `${hits} pijl${hits===1?'':'en'} raak · ${delta>=0?'+':''}${delta} pt`;
+}
+
+function renderBob27Round() {
+ document.getElementById('bRoundLbl').textContent = `Ronde ${G.bob27Round}/20`;
+ const name = G.activePlayer===0 ? P.name1 : P.name2;
+ document.getElementById('bActiveLbl').textContent = 'Beurt van ' + name;
+ document.getElementById('bTarget').textContent = 'D' + G.bob27Round;
+ document.getElementById('bHits').textContent = '0';
+ document.getElementById('bListHdr').textContent = `${P.name1} ${G.scores[0]} — ${G.scores[1]} ${P.name2} · ronde ${G.bob27Round}/20`;
+ updateBob27Preview();
+ renderBob27List();
+ renderStatus();
+}
+
+function bob27DotHtml(val) {
+ if (val === null || val === undefined) return '<div class="dz-dot">–</div>';
+ const cls = val >= 0 ? 'hit' : 'miss';
+ const label = (val>=0?'+':'') + val;
+ return `<div class="dz-dot ${cls}">${label}</div>`;
+}
+
+function renderBob27List() {
+ const wrap = document.getElementById('bList');
+ let html = '';
+ for (let r=1; r<=20; r++) {
+   const entry = G.bob27Log[r];
+   html += `<div class="dz-row" id="brow-${r}">
+     <span class="dz-row-num">D${r}</span>
+     ${entry ? bob27DotHtml(entry.p1) : '<div class="dz-dot">–</div>'}
+     ${entry ? bob27DotHtml(entry.p2) : '<div class="dz-dot">–</div>'}</div>`;
+ }
+ wrap.innerHTML = html;
+ const activeEl = document.getElementById('brow-'+G.bob27Round);
+ if (activeEl) activeEl.scrollIntoView({block:'center'});
+}
+
+function confirmBob27Turn() {
+ const p = G.activePlayer;
+ const name = p===0 ? P.name1 : P.name2;
+ const hits = parseInt(document.getElementById('bHits').textContent);
+ const delta = bob27Delta(hits);
+ G.scores[p] += delta;
+ document.getElementById(p===0?'p1l':'p2l').textContent = `D${G.bob27Round}: ${hits}× raak → ${delta>=0?'+':''}${delta}`;
+ pushThrow(name, delta, false, p);
+
+ if (!G.bob27Log[G.bob27Round]) G.bob27Log[G.bob27Round] = { p1:null, p2:null };
+ G.bob27Log[G.bob27Round][p===0?'p1':'p2'] = delta;
+
+ renderScores();
+ G.bob27Thrown[p] = true;
+ if (G.bob27Thrown[0] && G.bob27Thrown[1]) {
+   G.bob27Thrown = [false, false];
+   G.bob27Round++;
+   if (G.bob27Round > 20) { renderBob27List(); finishBob27Match(); return; }
+ }
+ G.activePlayer = p===0 ? 1 : 0;
+ renderTurn();
+ renderBob27Round();
+ maybeTriggerCPUBob27();
+}
+
+function finishBob27Match() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ saveBob27MatchToHistory();
+ if (p1 === p2) {
+   document.getElementById('twTitle').textContent = 'GELIJKSPEL!';
+   document.getElementById('twSub').textContent = `${P.name1} ${p1} — ${p2} ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+   return;
+ }
+ const winner = p1 > p2 ? 0 : 1;
+ if (winner === 0) {
+   document.getElementById('twTitle').textContent = `${P.name1.toUpperCase()} WINT!`;
+   document.getElementById('twSub').textContent = `${p1} — ${p2} ${P.name2}`;
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+ } else {
+   document.getElementById('rwTitle').textContent = `${P.name2.toUpperCase()} WINT!`;
+   document.getElementById('rwSub').textContent = `${p2} — ${p1} ${P.name1}`;
+   document.getElementById('rwNext').style.display = 'none';
+   document.getElementById('rickWin').classList.add('show');
+   startConfetti();
+ }
+}
+
+function maybeTriggerCPUBob27() {
+ if (!P.cpuEnabled) return;
+ if (matchVariant !== 'bob27') return;
+ if (cpuThinking) return;
+ if (G.activePlayer !== CPU_INDEX) return;
+ if (anyOverlayOpen()) return;
+ cpuThinking = true;
+ setTimeout(() => {
+   const skill = Math.max(0, Math.min(1, (P.cpuAvg - 20) / 100));
+   const doubleChance = 0.12 + 0.4*skill;
+   let hits = 0;
+   for (let i=0;i<3;i++) { if (Math.random() < doubleChance) hits++; }
+   document.getElementById('bHits').textContent = hits;
+   confirmBob27Turn();
+   cpuThinking = false;
+ }, 650);
+}
+
+// ── TIC-TAC-TOE ──────────────────────────────────────────────────────────────
+// 9 random numbers in a 3x3 grid. Tik een vakje aan zodra je de trippel van
+// dat getal hebt geraakt om het te claimen. Eerst 3 op een rij wint.
+
+function freshTttGrid() {
+ const pool = [];
+ for (let n=1;n<=20;n++) pool.push(n);
+ for (let i=pool.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+ return pool.slice(0,9).map(num => ({ num, owner: null }));
+}
+
+const TTT_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+
+function tttCheckWin() {
+ for (const [a,b,c] of TTT_LINES) {
+   const oa=G.tttGrid[a].owner, ob=G.tttGrid[b].owner, oc=G.tttGrid[c].owner;
+   if (oa!==null && oa===ob && ob===oc) return oa;
+ }
+ return null;
+}
+
+function renderTttAll() {
+ const name = G.activePlayer===0 ? P.name1 : P.name2;
+ document.getElementById('tttActiveLbl').textContent = 'Beurt van ' + name;
+ document.getElementById('tttLegend1').textContent = P.name1;
+ document.getElementById('tttLegend2').textContent = P.name2;
+ renderTttGrid();
+ renderStatus();
+}
+
+function renderTttGrid() {
+ const wrap = document.getElementById('tttGrid');
+ const interactive = !P.cpuEnabled || G.activePlayer === 0;
+ wrap.innerHTML = G.tttGrid.map((cell, i) => {
+   const cls = 'ttt-cell' + (cell.owner===0?' p1 taken':cell.owner===1?' p2 taken':'');
+   const onclick = (cell.owner===null && interactive) ? `onclick="claimTttCell(${i})"` : '';
+   return `<button class="${cls}" ${onclick}>${cell.num}</button>`;
+ }).join('');
+}
+
+function claimTttCell(i) {
+ if (G.tttGrid[i].owner !== null) return;
+ const p = G.activePlayer;
+ const name = p===0 ? P.name1 : P.name2;
+ G.tttGrid[i].owner = p;
+ document.getElementById(p===0?'p1l':'p2l').textContent = `Trippel ${G.tttGrid[i].num} geclaimd`;
+ pushThrow(name, G.tttGrid[i].num, false, p);
+ renderTttGrid();
+
+ const winner = tttCheckWin();
+ if (winner !== null) { finishTttMatch(winner); return; }
+ if (G.tttGrid.every(c => c.owner !== null)) { finishTttMatch(null); return; }
+}
+
+function endTttTurn() {
+ G.activePlayer = G.activePlayer===0 ? 1 : 0;
+ renderTurn();
+ renderTttAll();
+ maybeTriggerCPUTtt();
+}
+
+function finishTttMatch(winner) {
+ saveTttMatchToHistory(winner);
+ if (winner === null) {
+   document.getElementById('twTitle').textContent = 'GELIJKSPEL!';
+   document.getElementById('twSub').textContent = 'Bord vol, niemand 3 op een rij';
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+   return;
+ }
+ if (winner === 0) {
+   document.getElementById('twTitle').textContent = `${P.name1.toUpperCase()} WINT!`;
+   document.getElementById('twSub').textContent = '3 op een rij!';
+   document.getElementById('twNext').style.display = 'none';
+   document.getElementById('thomasWin').classList.add('show');
+   startConfetti();
+ } else {
+   document.getElementById('rwTitle').textContent = `${P.name2.toUpperCase()} WINT!`;
+   document.getElementById('rwSub').textContent = '3 op een rij!';
+   document.getElementById('rwNext').style.display = 'none';
+   document.getElementById('rickWin').classList.add('show');
+   startConfetti();
+ }
+}
+
+function saveTttMatchToHistory(winner) {
+ pushMatchHistory({
+   mode: 'ttt',
+   ...historyTimestamp(),
+   p1Name: P.name1, p2Name: P.name2,
+   winner: winner===null ? null : (winner===0 ? P.name1 : P.name2),
+ });
+}
+
+function tttPickCpuTarget() {
+ const grid = G.tttGrid;
+ for (const line of TTT_LINES) {
+   const owners = line.map(i=>grid[i].owner);
+   if (owners.filter(o=>o===CPU_INDEX).length===2 && owners.includes(null)) return line[owners.indexOf(null)];
+ }
+ for (const line of TTT_LINES) {
+   const owners = line.map(i=>grid[i].owner);
+   if (owners.filter(o=>o===0).length===2 && owners.includes(null)) return line[owners.indexOf(null)];
+ }
+ const preference = [4,0,2,6,8,1,3,5,7];
+ for (const idx of preference) if (grid[idx].owner===null) return idx;
+ return null;
+}
+
+function maybeTriggerCPUTtt() {
+ if (!P.cpuEnabled) return;
+ if (matchVariant !== 'ttt') return;
+ if (cpuThinking) return;
+ if (G.activePlayer !== CPU_INDEX) return;
+ if (anyOverlayOpen()) return;
+ cpuThinking = true;
+ setTimeout(() => {
+   const targetIdx = tttPickCpuTarget();
+   if (targetIdx !== null) {
+     const skill = Math.max(0, Math.min(1, (P.cpuAvg - 20) / 100));
+     const tripleChance = 0.15 + 0.35*skill;
+     if (Math.random() < tripleChance) {
+       claimTttCell(targetIdx);
+     }
+   }
+   cpuThinking = false;
+   if (document.getElementById('thomasWin').classList.contains('show')) return;
+   if (document.getElementById('rickWin').classList.contains('show')) return;
+   endTttTurn();
+ }, 700);
 }
 
 // ── CHECKOUT COACH ─────────────────────────────────────────────────────────
@@ -1610,6 +2762,7 @@ const CHECKOUTS = {
 };
 
 function renderCoach() {
+ if (matchVariant === 'clock' || matchVariant === 'dartzee' || matchVariant === 'finish' || matchVariant === 'bob27' || matchVariant === 'ttt') return;
  const p = G.activePlayer;
  if (p === null) return;
  const score = G.scores[p];
@@ -1640,22 +2793,77 @@ function renderCoach() {
 
 
 // ── PERSISTENT MATCH HISTORY ────────────────────────────────────────────────
-async function saveMatchToHistory() {
+function pushMatchHistory(record) {
  try {
    let all = [];
    try { all = JSON.parse(localStorage.getItem('darts-match-history') || '[]'); } catch(e) {}
-   const match = {
-     date: new Date().toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}),
-     time: new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}),
-     sets: [...G.matchSets],
-     setsWon: [...G.setsWon],
-     winner: G.setsWon[0] > G.setsWon[1] ? P.name1 : P.name2,
-     stats: JSON.parse(JSON.stringify(G.stats)),
-   };
-   all.unshift(match);
+   all.unshift(record);
    if (all.length > 30) all = all.slice(0, 30);
    localStorage.setItem('darts-match-history', JSON.stringify(all));
  } catch(e) { console.log('History save failed:', e); }
+}
+
+function historyTimestamp() {
+ return {
+   date: new Date().toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}),
+   time: new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}),
+ };
+}
+
+async function saveMatchToHistory() {
+ const match = {
+   mode: matchVariant,
+   ...historyTimestamp(),
+   sets: [...G.matchSets],
+   setsWon: [...G.setsWon],
+   winner: G.setsWon[0] > G.setsWon[1] ? P.name1 : P.name2,
+   p1Name: P.name1, p2Name: P.name2,
+   stats: JSON.parse(JSON.stringify(G.stats)),
+ };
+ pushMatchHistory(match);
+}
+
+function saveClockMatchToHistory() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ pushMatchHistory({
+   mode: 'clock',
+   ...historyTimestamp(),
+   p1Name: P.name1, p2Name: P.name2,
+   score1: p1, score2: p2,
+   winner: p1===p2 ? null : (p1>p2 ? P.name1 : P.name2),
+ });
+}
+
+function saveDartzeeMatchToHistory(winnerIdx) {
+ pushMatchHistory({
+   mode: 'dartzee',
+   ...historyTimestamp(),
+   p1Name: P.name1, p2Name: P.name2,
+   score1: dartzeeHitCount(G.dartzeeGrid[0]), score2: dartzeeHitCount(G.dartzeeGrid[1]),
+   winner: winnerIdx===0 ? P.name1 : P.name2,
+ });
+}
+
+function saveFinishMatchToHistory() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ pushMatchHistory({
+   mode: 'finish',
+   ...historyTimestamp(),
+   p1Name: P.name1, p2Name: P.name2,
+   score1: p1, score2: p2,
+   winner: p1===p2 ? null : (p1>p2 ? P.name1 : P.name2),
+ });
+}
+
+function saveBob27MatchToHistory() {
+ const p1 = G.scores[0], p2 = G.scores[1];
+ pushMatchHistory({
+   mode: 'bob27',
+   ...historyTimestamp(),
+   p1Name: P.name1, p2Name: P.name2,
+   score1: p1, score2: p2,
+   winner: p1===p2 ? null : (p1>p2 ? P.name1 : P.name2),
+ });
 }
 
 async function loadMatchHistory() {
@@ -1687,7 +2895,7 @@ openPlayerCountOverlay();
    <div class="settings-field" style="border-top:1px solid #eee;padding-top:16px;">
      <label style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;">
        <span>Speel tegen CPU</span>
-       <input type="checkbox" id="cpuToggle" onchange="onCpuToggleChange()" style="width:22px;height:22px;accent-color:#00875a;"/>
+       <input type="checkbox" id="cpuToggle" onchange="onCpuToggleChange()" style="width:22px;height:22px;accent-color:#34C759;"/>
      </label>
    </div>
    <div class="settings-field" id="cpuAvgField" style="display:none;">
