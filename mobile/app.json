@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Darts",
+    "slug": "darts",
+    "version": "1.0.0",
+    "platforms": ["ios", "web"],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.thomasbakkeren.darts",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "nl",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "web": { "favicon": "./assets/favicon.png" },
+    "plugins": [
+      ["expo-splash-screen", { "image": "./assets/splash-icon.png", "imageWidth": 180, "backgroundColor": "#F2F2F7" }],
+      "expo-status-bar"
+    ]
+  }
+}
