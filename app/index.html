@@ -14,8 +14,16 @@
     <meta property="og:image" content="https://thomasbakkeren.github.io/Darts-/app/app-icon.png" />
     <link rel="apple-touch-icon" href="app-icon.png" />
     <link rel="manifest" href="manifest.json" />
+    <script>
+      // Zelf gekozen lichte of donkere stand, vóór het eerste beeld
+      try { var theme = localStorage.getItem('darts-theme'); if (theme) document.documentElement.dataset.theme = theme; } catch (e) {}
+    </script>
     <style id="expo-reset">
-      html, body { height: 100%; background: #F2F2F7; }
+      :root { --bg: #F2F2F7; color-scheme: light; }
+      @media (prefers-color-scheme: dark) { :root { --bg: #0E1220; color-scheme: dark; } }
+      :root[data-theme=light] { --bg: #F2F2F7; color-scheme: light; }
+      :root[data-theme=dark] { --bg: #0E1220; color-scheme: dark; }
+      html, body { height: 100%; background: var(--bg); }
       body { margin: 0; overflow: hidden; }
       #root { display: flex; height: 100%; flex: 1; }
       * { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
@@ -36,6 +44,6 @@
       // Vraagt de browser om uitslagen niet zomaar op te ruimen.
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
     </script>
-  <script src="/Darts-/app/_expo/static/js/web/index-e4907d5c2c3d0a5406b64c069518cdd8.js" defer></script>
+  <script src="/Darts-/app/_expo/static/js/web/index-7742b99c59e5d415be1a060d06f08a0d.js" defer></script>
 </body>
 </html>
