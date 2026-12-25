@@ -1,10 +1,9 @@
 // Gemaakt door scripts/build-web.js. Bewaart de hele app op het toestel, zodat hij zonder internet start.
 const PREFIX = 'darts-app-';
-const CACHE = PREFIX + "c5f1533538ad";
+const CACHE = PREFIX + "e61370b705d1";
 const FILES = [
   "180.mp3",
   "_expo/static/js/web/index-7a957d434139b92247b74f2e104266e8.js",
-  "app-icon.png",
   "assets/assets/board-large.06da6e2d64895acad3f4ce66b1f0fc03.webp",
   "assets/assets/board.0b21538e84e335e08035fd64a7b0967b.png",
   "assets/assets/dart-shadow.d3cb40c1c9c0a4eaa90da8db833c69ec.png",
@@ -13,6 +12,7 @@ const FILES = [
   "assets/assets/steel-dart.04307f6457ffb24c119f6e67ad427388.png",
   "assets/assets/target.3678c6cb641cee03c294c7dd6f3fbf37.png",
   "favicon.ico",
+  "icon-glas.png",
   "./",
   "manifest.json"
 ];
