@@ -24,6 +24,18 @@
   <body>
     <noscript>Zet JavaScript aan om deze app te gebruiken.</noscript>
     <div id="root"></div>
-  <script src="/Darts-/app/_expo/static/js/web/index-f6dcac36378eb8840a81a415a9be4316.js" defer></script>
+    <script>
+      // Offline spelen: de app op het toestel bewaren en bij terugkomst op een nieuwe versie controleren.
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').then(function (reg) {
+          document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') reg.update().catch(function () {});
+          });
+        }).catch(function () {});
+      }
+      // Vraagt de browser om uitslagen niet zomaar op te ruimen.
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+    </script>
+  <script src="/Darts-/app/_expo/static/js/web/index-edb80393a92c729a607c59cbb07595a1.js" defer></script>
 </body>
 </html>
